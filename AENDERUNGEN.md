@@ -1,3 +1,13 @@
+# Abo, Support, Nutzungsbedingungen, Datenschutz-Abgleich (27.11.2026, App 1.95.5)
+
+- **Neu:** `support/index.html` (Support-URL für App Store Connect) und `nutzungsbedingungen/index.html` (Apple-Standard-EULA, Abo-Hinweise, Hardware-Hinweis). Beide im Footer aller Seiten verlinkt, in `sitemap.xml` ergänzt (zusammen mit `/rooms/`).
+- **Abo:** FAQ „Was kostet die App?“ (sichtbar und JSON-LD wortgleich) auf Premium-Monatsabo über Apple umgestellt, Event-Pass gestrichen, kein Preis. Premium-Umfang aus `GamesPaywall.swift`: Smart-Home-Werte, Familien-Pinnwand, Bus und Bahn mit Losgeh-Wecker, Begegnungen, Icebreaker-Bingo, Gedächtnisrunde.
+- **Home-Seite:** „Kommt mit dem nächsten Update“ entfernt (Pinnwand, Losgeh-Wecker, Home-Station sind in 1.95.5 vorhanden); Pinnwand, Losgeh-Wecker und Smart-Home-Werte mit „Premium“ gekennzeichnet.
+- **Rooms:** `/rooms/` und `/rooms/app/` vom Live-Stand gesichert (curl). Nav-Link „Rooms“ und Footer-Links wie live. Hinweis: `rooms/app/install.html` und die Firmware-Datei dazu fehlen auch live (404).
+- **Impressum:** interner Hinweissatz entfernt.
+- **Datenschutz:** Stand 27.11.2026, Arbeitshinweis in §7 entfernt, neue Abschnitte 10 bis 17 (Wetter/Open-Meteo/Bright Sky/aWATTar, Musik inkl. Spotify zwischen `<!-- SPOTIFY -->` und `<!-- /SPOTIFY -->`, Ankündigungen, Update-Hinweise, Gerätezugriffe, Mitteilungen/Widgets/Watch, StoreKit, Spiele/CloudKit), Rechte = 18, Änderungen = 19. Spotify ist in 1.95.5 per `SpotifyConfig.available = false` ausgeblendet: Abschnitt kann entfernt werden.
+- Hochzuladen: `index.html`, `home/index.html`, `datenschutz/index.html`, `impressum/index.html`, `status/index.html`, `sitemap.xml`, `support/`, `nutzungsbedingungen/`, `rooms/` (inkl. `rooms/app/`).
+
 # Webseite entschlackt, neue Seite WorkBadge Home (04.11.2026)
 
 - **Startseite** deutlich kürzer: Überschrift plus höchstens ein Satz je Abschnitt, mehr Bilder. Vorteile 7 → 4 Kacheln, App-Funktionen und Spiele nur noch Stichworte, „Ohne Schild“ mit vier Anzeigebildern, Vergleich 4 Zeilen, FAQ 9 → 6 (FAQ-JSON-LD wortgleich angepasst), Rooms ohne Ideenliste. Der alte Abschnitt `#home-funktionen` ist durch einen großen Teaser mit Bild ersetzt (`#home`, Button nach `/home/`). Nav: Vorteile · Home · Die App · Fragen · Dein WorkBadge. Texte im Detail-Umschalter (`assets/rooms.js`) gekürzt.
