@@ -5,24 +5,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>WorkBadge – Dein digitales E-Ink-Namensschild</title>
 <meta name="description" content="Gestalte dein E-Ink-Namensschild auf dem iPhone. Entdecke WorkBadge in 3D und erfahre, wie WorkBadge Rooms Raumpläne an die Tür bringt.">
-<link rel="icon" href="media/favicon.svg">
+<link rel="icon" href="/assets/app-icon.png">
 
-<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="site.css?v=wb-status-3">
 <script defer src="media/gsap.min.js"></script>
 <script defer src="media/ScrollTrigger.min.js"></script>
 <script defer src="site.js"></script>
 <link rel="canonical" href="https://workbadge.de/"><link rel="apple-touch-icon" href="/assets/app-icon.png"><meta name="apple-itunes-app" content="app-id=6820999724">
 <meta property="og:type" content="website"><meta property="og:locale" content="de_DE"><meta property="og:site_name" content="WorkBadge"><meta property="og:title" content="WorkBadge – das Namensschild, das sich selbst führt"><meta property="og:description" content="Autopilot aus dem Kalender, Begegnungen ohne Internet, E-Ink ohne Strom für die Anzeige. App kostenlos ausprobieren – auch ohne Schild."><meta property="og:url" content="https://workbadge.de/"><meta property="og:image" content="https://workbadge.de/assets/social-preview.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="WorkBadge – das digitale E-Ink-Schild für deinen Alltag"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="WorkBadge – das Namensschild, das sich selbst führt"><meta name="twitter:image" content="https://workbadge.de/assets/social-preview.jpg">
 <script defer data-domain="workbadge.de" src="https://plausible.io/js/script.outbound-links.js"></script><script>window.plausible=window.plausible||function(){(window.plausible.q=window.plausible.q||[]).push(arguments)}</script>
+<script defer src="/assets/status-config.js"></script>
+<script defer src="/assets/status.js?v=wb-status-3"></script>
 </head>
 <body>
 <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
-<symbol id="mark" viewBox="0 0 40 34"><rect x="2" y="3" width="36" height="28" rx="7"/><path d="m9 12 4 10 7-10 7 10 4-10"/></symbol>
+
 </svg>
 <header><div class="wrap bar">
-<a class="brand" href="#start"><svg><use href="#mark"/></svg>WorkBadge</a>
-<nav id="menu" aria-label="Hauptmenü"><a href="#start">Übersicht</a><a href="#funktionen">Funktionen</a><a href="#rooms">Rooms</a><a href="#app">App</a><a href="#technik">Technik</a></nav>
+<a class="brand" href="#start"><img src="/assets/app-icon.png" width="36" height="36" alt=""><span>WorkBadge<b>.</b></span></a>
+<nav id="menu" aria-label="Hauptmenü"><a href="#start">Übersicht</a><a href="#funktionen">Funktionen</a><a href="#rooms">Rooms</a><a href="#app">App</a><a href="#technik">Technik</a><a data-status-link href="#status">Status</a></nav>
 <a class="pill" href="#kontakt">Kontakt <svg class="out"><use href="#arrow"/></svg></a>
 <button id="burger" aria-controls="menu" aria-expanded="false" aria-label="Menü"><span></span><span></span></button>
 </div></header>
@@ -104,12 +106,29 @@
 <div class="views"><img src="media/back.webp" alt="Rückseite des WorkBadge"><div>
 <button data-view="front" aria-pressed="false">Vorne</button><button data-view="back" aria-pressed="true">Hinten</button><button data-view="assembly" aria-pressed="false">Aufbau</button>
 </div></div></div></section>
-<div id="kaufen"></div><div id="fragen"></div><section id="kontakt" class="pad"><div class="wrap"><div class="label">Kontakt</div>
+<div id="kaufen"></div><div id="fragen"></div><section id="status" class="pad" data-state="unknown">
+<div class="wrap split">
+<div><div class="label">Spiele-Status</div>
+<h2>Was läuft<br>gerade?</h2>
+<p class="summary" role="status" data-summary>Verfügbarkeit wird geprüft …</p>
+<p class="info">Hier siehst du, welche Spiele das WorkBadge-Team freigegeben oder vorübergehend gesperrt hat. Die Anzeige aktualisiert sich jede Minute, solange die Seite sichtbar ist.</p>
+<button type="button" class="textlink" data-refresh>Jetzt aktualisieren</button>
+<a class="textlink" href="/status/">Zur Statusseite ↗</a>
+</div>
+<div>
+<p data-wb-demo hidden>Vorschau mit Beispieldaten</p>
+<p data-wb-offline hidden>Keine Verbindung zum Statusdienst. Bitte versuche es später erneut.</p>
+<noscript>Für aktuelle Meldungen bitte JavaScript aktivieren.</noscript>
+<ul class="wb-games" data-wb-games hidden></ul>
+<p data-wb-stamp></p>
+<div class="updates"><h3>Aktuelle Meldungen</h3><div data-wb-notice-list aria-live="polite"></div></div>
+</div></div></section>
+<section id="kontakt" class="pad"><div class="wrap"><div class="label">Kontakt</div>
 <h2>Dein eigenes WorkBadge?</h2><p>Schreib uns, wie du WorkBadge einsetzen möchtest.<br>Wir beantworten deine Fragen zu Ausstattung und Verfügbarkeit.</p>
 <a class="pill" href="mailto:workbadge@aol.com?subject=Produktanfrage%20WorkBadge">workbadge@aol.com <svg class="out"><use href="#arrow"/></svg></a>
 </div></section>
 </main>
-<footer class="wrap"><a class="brand" href="#start"><svg><use href="#mark"/></svg>WorkBadge</a><a href="/home/">WorkBadge Home</a><a href="/status/">Status</a><a href="https://workbadge.de/support/">Support</a><a href="https://workbadge.de/impressum/">Impressum</a><a href="https://workbadge.de/datenschutz/">Datenschutz</a><a href="/nutzungsbedingungen/">Nutzungsbedingungen</a></footer>
+<footer class="wrap"><a class="brand" href="#start"><img src="/assets/app-icon.png" width="36" height="36" alt=""><span>WorkBadge<b>.</b></span></a><a href="/home/">WorkBadge Home</a><a href="/status/">Status</a><a href="https://workbadge.de/support/">Support</a><a href="https://workbadge.de/impressum/">Impressum</a><a href="https://workbadge.de/datenschutz/">Datenschutz</a><a href="/nutzungsbedingungen/">Nutzungsbedingungen</a></footer>
 <dialog aria-label="WorkBadge-Produktfilm"><button aria-label="Schließen">×</button><video controls playsinline preload="none" aria-label="WorkBadge-Produktfilm"><source src="assets/video/workbadge-film.webm" type="video/webm"><source src="assets/video/workbadge-film.mp4" type="video/mp4"></video></dialog>
 </body></html>
 

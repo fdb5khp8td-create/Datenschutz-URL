@@ -3,9 +3,11 @@
 (function () {
   "use strict";
   var cfg = window.WORKBADGE_STATUS || {};
-  var demo = /[?&]statusdemo=1(&|$)/.test(location.search);
+  var demo = location.hostname === "localhost" && /[?&]statusdemo=1(&|$)/.test(location.search);
   var hasToken = typeof cfg.apiToken === "string" && cfg.apiToken.trim() !== "";
   if (!demo && !hasToken) return;
+  var summary = document.querySelector("[data-summary]"), refresh = document.querySelector("[data-refresh]");
+  var panel = document.querySelector("#status"), navLink = document.querySelector("[data-status-link]");
   var $ = function (s) { return document.querySelector(s); };
   var bar = $("[data-wb-statusbar]"), notices = $("[data-wb-notices]");
   var gameList = $("[data-wb-games]"), noticeList = $("[data-wb-notice-list]"), stamp = $("[data-wb-stamp]");
@@ -14,7 +16,7 @@
   var GAMES = [["encounters", "Begegnungen"], ["bingo", "Icebreaker-Bingo"], ["buddy", "Momo (BadgeBuddies)"], ["memory", "Gedächtnisrunde"], ["halves", "Halbe Sachen"]];
   var DEFAULT_NOTE = "Dieses Spiel wird gerade überarbeitet und ist kurz pausiert. Bitte versuche es später noch einmal.";
   var LOCKED_NOTE = "Dieses Spiel ist vorerst gesperrt. Dein Spielstand bleibt erhalten.";
-  var TIMEOUT = 5000, EVERY = 5 * 60 * 1000;
+  var TIMEOUT = 12000, EVERY = 60000;
   var lastLoad = 0, timer = null, db = null;
 
   function el(tag, cls, text) {
@@ -58,6 +60,14 @@
 
   function renderGames(games, note, updated) {
     var bad = games.filter(function (g) { return g.mode !== "ok"; });
+    if (summary) {
+      summary.textContent = (games.length - bad.length) + " von " + games.length + " Spielen verfügbar";
+      panel.dataset.state = bad.length ? "limited" : "ok";
+      if (navLink) {
+        navLink.dataset.state = panel.dataset.state;
+        navLink.title = summary.textContent;
+      }
+    }
     if (bar) {
       bar.textContent = "";
       var shell = el("div", "shell"), msg = el("span");
@@ -87,7 +97,7 @@
         gameList.appendChild(li);
       });
       gameList.hidden = false;
-      if (stamp) stamp.textContent = updated ? "Stand: " + fmt(updated) : "";
+      if (stamp) stamp.textContent = "Abgerufen am " + fmt(Date.now()) + (updated ? " · Letzte Änderung am " + fmt(updated) : "");
     }
   }
 
@@ -127,6 +137,11 @@
   }
 
   function hideAll() {
+    if (summary) {
+      summary.textContent = "Verfügbarkeit unbekannt";
+      panel.dataset.state = "unknown";
+      if (navLink) {navLink.dataset.state = "unknown";navLink.title = summary.textContent;}
+    }
     if (bar) { bar.hidden = true; bar.textContent = ""; }
     if (notices) { notices.hidden = true; notices.textContent = ""; }
     if (gameList) { gameList.hidden = true; gameList.textContent = ""; }
@@ -185,30 +200,40 @@
     return withTimeout(loadCloudKit().then(function () {
       var d = getDb();
       return Promise.all([
-        d.fetchRecords([{ recordName: "games" }]).catch(function () { return { records: [] }; }),
-        d.performQuery({ recordType: "WorkBadgeAnnouncement", filterBy: [{ fieldName: "status", comparator: "EQUALS", fieldValue: { value: "published" } }] })
+        d.fetchRecords([{ recordName: "games" }]).catch(function () { return null; }),
+        d.performQuery({ recordType: "WorkBadgeAnnouncement", filterBy: [{ fieldName: "status", comparator: "EQUALS", fieldValue: { value: "published" } }] }).catch(function () { return null; })
       ]);
     })).then(function (r) {
-      var rec = (r[0].records || [])[0], ok = rec && !rec.serverErrorCode;
+      var rec = r[0] && (r[0].records || [])[0], ok = rec && !rec.serverErrorCode && rec.fields;
       return {
-        games: { blocked: ok ? val(rec, "blocked") : "", note: ok ? val(rec, "note") : "", updated: ok ? (val(rec, "updatedAt") || (rec.modified && rec.modified.timestamp)) : null },
-        notices: (r[1].records || []).filter(function (x) { return !x.serverErrorCode; })
+        games: ok ? { blocked: val(rec, "blocked"), note: val(rec, "note"), updated: val(rec, "updatedAt") || (rec.modified && rec.modified.timestamp) } : null,
+        notices: r[1] && !r[1].hasErrors && r[1].records ? r[1].records.filter(function (x) { return !x.serverErrorCode; }) : null
       };
     });
   }
 
+  var pending;
   function run() {
-    var now = Date.now();
-    return (demo ? Promise.resolve(demoData()) : fetchLive()).then(function (d) {
-      renderGames(parseBlocked(d.games.blocked, now), d.games.note, d.games.updated);
-      renderNotices(normalizeNotices(d.notices, now));
-      if (offline) offline.hidden = true;
-    }).catch(hideAll).then(function () { lastLoad = Date.now(); });
+    if (pending) return pending;
+    if (refresh) {refresh.disabled = true;refresh.textContent = "Wird aktualisiert …";}
+    pending = (demo ? Promise.resolve(demoData()) : fetchLive()).then(function (d) {
+      var now = Date.now();
+      if (d.games) {
+        renderGames(parseBlocked(d.games.blocked, now), d.games.note, d.games.updated);
+        if (offline) offline.hidden = true;
+      } else hideAll();
+      if (d.notices) renderNotices(normalizeNotices(d.notices, now));
+      else if (noticeList) noticeList.textContent = "Meldungen sind gerade nicht abrufbar.";
+    }).catch(hideAll).then(function () {
+      lastLoad = Date.now(); pending = null;
+      if (refresh) {refresh.disabled = false;refresh.textContent = "Jetzt aktualisieren";}
+    });
+    return pending;
   }
   function schedule() {
     clearTimeout(timer);
     if (document.visibilityState !== "visible") return;
-    timer = setTimeout(function () { run().then(schedule); }, EVERY);
+    timer = setTimeout(function () { run().then(schedule); }, Math.max(0, EVERY - (Date.now() - lastLoad)));
   }
   document.addEventListener("visibilitychange", function () {
     if (document.visibilityState !== "visible") { clearTimeout(timer); return; }
@@ -220,5 +245,6 @@
     if (m) m.hidden = false;
     else if (bar) bar.insertAdjacentElement("beforebegin", el("div", "wb-demo", "Demo-Modus mit Beispieldaten (?statusdemo=1)"));
   }
+  if (refresh) refresh.onclick = function () {run().then(schedule);};
   run().then(schedule);
 })();

@@ -210,3 +210,32 @@ nav{left:52%;gap:15px;font-size:13px}
 }
 
 footer{flex-wrap:wrap;row-gap:14px}@media(max-width:1130px){footer{justify-content:center}footer .brand{width:100%;justify-content:center}}
+
+.brand img{width:36px;height:36px;border-radius:23%}
+.brand b{color:var(--green)}
+[data-status-link]::before,.summary::before,.state::before{content:"";display:inline-block;width:8px;height:8px;margin-right:8px;background:#83918c;border-radius:50%;vertical-align:middle}
+[data-state=limited] .summary::before,[data-status-link][data-state=limited]::before,.state.is-paused::before{background:#b9600d}
+[data-state=ok] .summary::before,[data-status-link][data-state=ok]::before,.state.is-ok::before{background:#118064}
+.state.is-locked::before{background:#ad3d25}
+#status{background:linear-gradient(115deg,#eef5ee,#fafbf8);overflow-wrap:anywhere}
+#status .summary{font-weight:640;color:var(--ink)}
+.summary::before{height:11px;width:11px;margin-right:13px;vertical-align:1px}
+#status .info{font-size:16px;max-width:39ch;margin-top:12px}
+#status .textlink{font-size:15px;margin-top:20px}
+#status button:disabled{color:#58605e;cursor:progress}
+.wb-games{margin:0;padding:0;list-style:none;border-top:1px solid var(--rule)}
+.wb-games li{padding:18px 0;border-bottom:1px solid var(--rule)}
+.wb-games .row{display:flex;align-items:center;justify-content:space-between;font-size:clamp(16px,1.3vw,22px);font-weight:590;gap:12px}
+.wb-games .state{font-size:14px;color:#0d654b;font-weight:555}
+.state.is-locked{color:#983420}.state.is-paused{color:#905000}
+.wb-games p,#status .updates p,[data-wb-stamp],#status [data-wb-offline]{font-size:15px;margin:8px 0 0;max-width:none}
+[data-wb-stamp]{font-size:13px;margin-top:16px}
+.updates{margin-top:32px}
+.updates h3{margin:0;font-size:20px;letter-spacing:-.04em}
+.wb-list-notice{margin:16px 0;border-left:3px solid var(--green);padding-left:16px}
+.wb-list-notice strong,.wb-list-notice span{display:block}
+.wb-list-notice a{text-decoration:underline}
+.wb-list-notice.k-important,.wb-list-notice.k-maintenance{border-color:#b9600d}
+@media(min-width:801px) and (max-width:1120px){nav{gap:1.55vw;left:53%;font-size:13px}.bar .pill{padding:0 12px;gap:5px}}
+@media(max-width:800px){.brand img{width:29px;height:29px}.wb-games .row{flex-wrap:wrap;gap:5px 16px}.wb-games .state{font-size:13px}}
+@media(max-width:370px){.bar .brand{font-size:17px;gap:5px}}

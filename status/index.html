@@ -7,30 +7,31 @@
   <meta name="color-scheme" content="light">
   <link rel="icon" href="/assets/app-icon.png" type="image/png">
   <link rel="apple-touch-icon" href="/assets/app-icon.png">
-  <link rel="stylesheet" href="/assets/site.css?v=20261029-premium1">
-  <script src="/assets/site.js?v=20261029-premium1" defer></script>
+  <link rel="stylesheet" href="/site.css?v=wb-status-3">
+
   <script defer data-domain="workbadge.de" src="https://plausible.io/js/script.outbound-links.js"></script>
   <script>window.plausible=window.plausible||function(){(window.plausible.q=window.plausible.q||[]).push(arguments)}</script>
   <title>Status | WorkBadge</title>
   <meta name="description" content="Aktueller Status der WorkBadge-Spiele und Neuigkeiten.">
   <link rel="canonical" href="https://workbadge.de/status/">
-<noscript><style>.menu-toggle{display:none}.head-nav{display:flex!important;position:static;flex-wrap:wrap}.header-row{height:auto;min-height:74px;flex-wrap:wrap;padding-block:15px}</style></noscript>
-<link rel="stylesheet" href="/assets/status.css?v=20261102-status1"><script src="/assets/status-config.js?v=20261102-status1" defer></script><script src="/assets/status.js?v=20261102-status2" defer></script>
-</head>
-<body>
-<a class="skip" href="#main">Zum Inhalt springen</a>
-<header class="site-header"><div class="shell header-row"><a class="brand" href="/" aria-label="WorkBadge – Startseite"><img src="/assets/app-icon.png" width="34" height="34" alt=""><span>WorkBadge<span class="brand-dot">.</span></span></a><button class="menu-toggle" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="Menü öffnen"><span></span><span></span></button><nav class="head-nav" id="main-nav" aria-label="Hauptnavigation"><a href="/#arbeit">Arbeit</a><a href="/home/">Home</a><a href="/#app">Die App</a><a href="/#fragen">Fragen</a><a class="nav-cta" href="/#kaufen">Dein WorkBadge ↗</a></nav></div></header>
-
-<main id="main" class="status-page shell"><a href="/" class="back">← Zurück zur Startseite</a>
-<span class="mini-label">STATUS</span><h1>Status der Spiele</h1>
-<p class="intro">Hier siehst du, ob alle WorkBadge-Spiele verfügbar sind, und aktuelle Neuigkeiten. Maßgeblich ist der Stand in der App.</p>
-<p class="wb-demo" data-wb-demo hidden>Demo-Modus mit Beispieldaten (?statusdemo=1)</p>
-<p class="wb-offline" data-wb-offline>Die Live-Anzeige ist gerade nicht verfügbar. Den aktuellen Stand der Spiele zeigt dir die WorkBadge-App.</p>
-<h2>Spiele</h2>
+<script defer src="/assets/status-config.js"></script>
+<script defer src="/assets/status.js?v=wb-status-3"></script>
+</head><body><header><div class="wrap bar"><a class="brand" href="/"><img src="/assets/app-icon.png" width="36" height="36" alt=""><span>WorkBadge<b>.</b></span></a><a href="/" class="pill">Zur Startseite</a></div></header>
+<main><section id="status" class="pad" data-state="unknown">
+<div class="wrap split">
+<div><div class="label">Spiele-Status</div>
+<h1 style="font-size:clamp(46px,6vw,104px)">Was läuft<br>gerade?</h1>
+<p class="summary" role="status" data-summary>Verfügbarkeit wird geprüft …</p>
+<p class="info">Hier siehst du, welche Spiele das WorkBadge-Team freigegeben oder vorübergehend gesperrt hat. Die Anzeige aktualisiert sich jede Minute, solange die Seite sichtbar ist.</p>
+<button type="button" class="textlink" data-refresh>Jetzt aktualisieren</button>
+</div>
+<div>
+<p data-wb-demo hidden>Vorschau mit Beispieldaten</p>
+<p data-wb-offline hidden>Keine Verbindung zum Statusdienst. Bitte versuche es später erneut.</p>
+<noscript>Für aktuelle Meldungen bitte JavaScript aktivieren.</noscript>
 <ul class="wb-games" data-wb-games hidden></ul>
-<p class="wb-stamp" data-wb-stamp></p>
-<h2>Nachrichten</h2>
-<div data-wb-notice-list aria-live="polite"></div>
-</main>
-<footer class="site-footer"><div class="shell"><div class="footer-top"><a class="brand" href="/" aria-label="WorkBadge – Startseite"><img src="/assets/app-icon.png" width="34" height="34" alt=""><span>WorkBadge<span class="brand-dot">.</span></span></a><span>Kleine Anzeige. Große Wirkung.</span><a class="back-to-top" href="/#main">Zurück nach oben ↑</a></div><div class="footer-bottom"><span>© <span id="year">2026</span> WorkBadge</span><nav aria-label="Rechtliches"><a href="https://apps.apple.com/de/app/workbadge/id6820999724" target="_blank" rel="noopener noreferrer" data-track="App Store">App Store ↗</a><a href="/support/">Support</a><a href="/nutzungsbedingungen/">Nutzungsbedingungen</a><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a><a href="mailto:workbadge@aol.com">Kontakt</a></nav><span>Mit Ideen aus Hamburg.</span></div></div></footer>
+<p data-wb-stamp></p>
+<div class="updates"><h3>Aktuelle Meldungen</h3><div data-wb-notice-list aria-live="polite"></div></div>
+</div></div></section></main>
+<footer class="wrap"><a class="brand" href="/"><img src="/assets/app-icon.png" width="36" height="36" alt=""><span>WorkBadge<b>.</b></span></a><a href="/home/">WorkBadge Home</a><a href="/status/">Status</a><a href="https://workbadge.de/support/">Support</a><a href="https://workbadge.de/impressum/">Impressum</a><a href="https://workbadge.de/datenschutz/">Datenschutz</a><a href="/nutzungsbedingungen/">Nutzungsbedingungen</a></footer>
 </body></html>
