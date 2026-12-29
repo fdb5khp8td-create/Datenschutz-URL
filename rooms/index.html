@@ -88,6 +88,10 @@
       .platforms,.compare{grid-template-columns:1fr}
       .top nav a:not(:last-child){display:none}
     }
+    /* Handy: Funkwellen im Bild halten; der Link zum Namensschild steht dort im Text darunter */
+    @media (max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.waves{right:-18px}}
+    @media (max-width:480px){.top nav{display:none}}
+    @media (max-width:359px){.sign .name{font-size:28px}footer a{display:inline-block;margin-right:12px}}
   </style>
 </head>
 <body>
