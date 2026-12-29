@@ -47,16 +47,16 @@
     });
     trigger = line.scrollTrigger;
     line.fromTo('.wall', { xPercent: 3 }, { xPercent: -3, duration: 1 }, 0)
-      .to('.warm', { opacity: 0, duration: .26 }, .2)
-      .to('.dusk', { opacity: .93, duration: .12 }, .64)
-      .to('.lamp', { opacity: 1, duration: .16 }, .68)
+      .fromTo('.lamp', { opacity: 1 }, { opacity: 0, duration: .12 }, .26)
+      .fromTo('.dusk', { opacity: .93 }, { opacity: 0, duration: .14 }, .29)
+      .fromTo('.warm', { opacity: 1 }, { opacity: 0, duration: .2 }, .6)
       .fromTo(hang, { rotationY: -13, rotationX: 5, rotation: 2.5, yPercent: 4 }, { rotationY: 6, rotationX: -2, rotation: -1, yPercent: -1, duration: .5, ease: 'sine.inOut' }, 0)
       .to(hang, { rotationY: -5, rotationX: 2, rotation: 1.2, yPercent: 0, duration: .5, ease: 'sine.inOut' }, .5);
     return () => { trigger = null; root.classList.add('still'); };
   });
   if (!trigger) root.classList.add('still');
 
-  const lights = { warm: [1, 0, 0], dusk: [0, 0, .93], lamp: [0, 0, 1] };
+  const lights = { warm: [1, 1, 0], dusk: [.93, 0, 0], lamp: [1, 0, 0] };
   steps.forEach((el, i) => el.addEventListener('click', () => {
     if (trigger) {
       const at = i === 0 ? .12 : (starts[i] + starts[i + 1]) / 2;

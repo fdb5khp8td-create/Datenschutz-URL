@@ -1,14 +1,14 @@
 /* Abschnitt „Alltag“: ein Schild, drei Momente. Gesteuert von alltag.js. */
 #alltag{height:380svh;overflow:visible;background:#dcebe1;--fg:var(--ink);--soft:#3d514b;--accent:var(--green)}
-#alltag[data-scene="2"]{--fg:#fff;--soft:#dfeae5;--accent:#8cdcbc}
+#alltag[data-scene="0"]{--fg:#fff;--soft:#dfeae5;--accent:#8cdcbc}
 .moment{position:sticky;top:var(--bar);height:calc(100svh - var(--bar));overflow:hidden;isolation:isolate}
 .light,.light>*{position:absolute;inset:0}
 .light{z-index:-1}
 .wall{inset:-6%!important;will-change:transform}
 .wall img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:100% 40%}
 .veil{background:linear-gradient(90deg,#fffdf6b8 8%,#fffdf600 52%)}
-.dusk{background:linear-gradient(115deg,#0c2a24 20%,#17433a);opacity:0}
-.lamp{background:radial-gradient(ellipse 44% 58% at 70% 46%,#ffce8a70,#ffce8a1c 58%,transparent 76%);opacity:0}
+.dusk{background:linear-gradient(115deg,#0d2530 20%,#1d4450);opacity:.93}
+.lamp{background:radial-gradient(ellipse 44% 58% at 70% 46%,#ffce8a70,#ffce8a1c 58%,transparent 76%);opacity:1}
 .scene{height:100%;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:center;gap:4%}
 .words{display:grid;align-items:center;color:var(--fg);transition:color .7s}
 .words>div{grid-area:1/1;visibility:hidden;transition:visibility 0s .4s}
@@ -25,7 +25,7 @@
 .hang{position:relative;width:104%;will-change:transform}
 .hang img{width:100%;height:auto}
 .hang .body{position:relative;transition:filter 1s}
-[data-scene="2"] .hang .body{filter:brightness(.93) sepia(.14)}
+[data-scene="0"] .hang .body{filter:brightness(.93) sepia(.14)}
 .hang .ink,.hang .black{position:absolute;inset:0}
 .hang .cast{position:absolute;left:-15.15%;top:-24.81%;width:130.30%;max-width:none}
 .ink{opacity:0}.ink.now{opacity:1}
