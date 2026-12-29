@@ -1,6 +1,7 @@
 # Neuer Produktfilm (29.12.2026)
 
 - `assets/video/workbadge-film-2027.*` ersetzt auf der Startseite den alten Film: 59 Sekunden, 1920 × 1080, neun Szenen (Studio, App, Sakko, Haustür, Küche, Wohnzimmer, Rooms am Laptop, Türschild, Schluss).
+- Fassung 2: Name auf dem Schild größer und mittig, neue Musik (Gitarre, Marimba, Fingerschnipsen).
 - Kulissen selbst gerendert (Blender, Schildmodell `WorkBadge-Perlweiss.glb`), Musik eigens erzeugt, keine Fremdrechte. Rooms-Oberfläche und großes Türschild stammen aus `rooms/app/` im Demo-Modus. Der App-Bildschirm „Bausteine“ ist nach App 1.96.1 nachgebaut, die Übertragung als „Zeitraffer“ gekennzeichnet.
 - Die alten Dateien `workbadge-film.*` und `workbadge-film-hochkant.*` liegen noch im Ordner, werden aber nicht mehr eingebunden.
 
