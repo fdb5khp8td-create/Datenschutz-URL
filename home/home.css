@@ -1,0 +1,80 @@
+/* WorkBadge Home. Grundstil kommt aus /site.css. */
+.stage,.set,.set>*,.stage canvas{position:absolute}
+#abend{height:max(620px,calc(100svh - var(--bar)));background:#241c1c;color:#fff;isolation:isolate}
+.stage{inset:0;container-type:size;overflow:hidden;z-index:-2;animation:zoom 18s ease-in-out infinite alternate;transform-origin:62% 70%}
+@keyframes zoom{to{transform:scale(1.045)}}
+.set-d{width:max(100cqw,177.8cqh);aspect-ratio:16/9;right:0;bottom:0}
+.set-m{display:none;width:max(100cqw,76.93cqh);aspect-ratio:10/13;left:50%;bottom:0;translate:-50% 0}
+.state{inset:0;height:100%;opacity:0;transition:opacity .8s ease-in-out}
+.state.on{opacity:1}
+.glow{z-index:2;width:62%;aspect-ratio:1;translate:-50% -50%;left:var(--lx);top:var(--ly);background:radial-gradient(#ffb85c66,#ffb85c1f 36%,transparent 66%);mix-blend-mode:screen;animation:breathe 2.8s ease-in-out infinite alternate;transition:opacity .8s}
+@keyframes breathe{from{scale:.96;filter:brightness(.55)}to{scale:1.03;filter:brightness(1)}}
+[data-l="0"] .glow{opacity:0!important}
+.dial{z-index:3;left:var(--tx);top:var(--ty);width:var(--tw);aspect-ratio:1;translate:-50% -50%;overflow:visible;stroke:none;height:auto}
+.dial line{stroke-width:2.6;stroke-linecap:round}
+.dial text{font:700 21px Inter,Arial,sans-serif;fill:#fff;text-anchor:middle;letter-spacing:-.8px}
+.screen{position:absolute;z-index:4;left:0;top:0;width:1000px;height:488px;transform-origin:0 0;pointer-events:none}
+.screen .ink{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+.screen .now{opacity:1}
+.stage .screen{background:#fff1dc26}
+.flash{position:absolute;inset:-6px;background:#262826;opacity:0}
+.refresh .flash{animation:ink .84s linear both}
+@keyframes ink{0%{opacity:0}16%,30%{opacity:.94}44%,54%{opacity:.06}66%,74%{opacity:.5}100%{opacity:0}}
+.stage canvas{inset:0;width:100%;height:100%}
+.shadeL{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#1b1518c9 6%,#1b151866 34%,transparent 56%)}
+#abend .intro{padding:clamp(60px,15svh,190px) 0 0}
+#abend .label,#abend em{color:#ffcf8e}
+#abend p{color:#f1e7de;max-width:26ch}
+#abend .pill{background:#fff;color:var(--ink);margin:0}#abend .pill:hover{background:#ffe3bb}
+.switches{position:absolute!important;inset:auto 0 clamp(18px,4.5svh,44px);display:flex;gap:10px;pointer-events:none}
+.switches>*{pointer-events:auto}.switches>div{display:flex;gap:8px}
+.switches button{height:44px;padding:0 18px;border-radius:40px;border:1px solid #ffffff52;background:#1b151880;color:#fff;font-size:14px;font-weight:560;backdrop-filter:blur(12px)}
+.switches [data-dev]:before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:9px;background:#ffffff59;transition:background .3s,box-shadow .3s}
+.switches [data-dev][aria-pressed=true]:before{background:#ffc46b;box-shadow:0 0 10px 3px #ffb65999}
+.switches button:hover{background:#ffffff2e}
+#ruhe{border-color:transparent;background:none}
+.station{background:#102e27;color:#fff;padding:clamp(76px,9vw,160px) 0}
+.station .label{color:#8cdcbc}.station p{color:#e0ebe6;margin:0}
+.station h2,.schluss h2,.room h2{font-size:clamp(42px,4.7vw,88px)}
+p.fine{font-size:14px;line-height:1.6;margin-top:22px}.station p.fine{color:#b9cdc5}
+.room{padding:clamp(64px,7vw,130px) 0;background:#f7f8f6}
+.room.kueche{background:#e6f0e9}.room.wohnen{background:#f5f1e8}
+.room .split{grid-template-columns:1.25fr 1fr;gap:6%}
+.room.flip .split{grid-template-columns:1fr 1.25fr}.flip .shot{order:2}
+.shot{position:relative;aspect-ratio:4/3;border-radius:28px;overflow:hidden;background:#d8d3c8}
+.pan{position:absolute;inset:0;transform-origin:var(--o,45% 60%)}
+.tuer .pan{--o:72% 54%}.kueche .pan{--o:24% 68%}.wohnen .pan{--o:28% 72%}
+.shot{--z:1.12}
+.pan>img{height:100%;object-fit:cover}
+.picks{margin-top:clamp(24px,2.6vw,42px)}
+.picks button{display:block;width:100%;text-align:left;padding:16px 0 18px;position:relative;border-top:1px solid var(--rule)}
+.picks b{font-weight:600;font-size:clamp(18px,1.45vw,25px);letter-spacing:-.035em;color:#50635d;transition:color .3s}
+.picks small{font-size:12px;font-weight:600;letter-spacing:0;color:#0b5d49;background:#d2e9de;border-radius:20px;padding:4px 9px;margin-left:8px;vertical-align:2px}
+.picks span{display:grid;grid-template-rows:0fr;opacity:0;font-size:16px;line-height:1.5;color:#3d514b;font-weight:440;max-height:0;overflow:hidden;transition:max-height .5s cubic-bezier(.2,.8,.2,1),opacity .4s,margin .5s}
+.picks [aria-pressed=true] b{color:var(--ink)}
+.picks [aria-pressed=true] span{max-height:4.6em;opacity:1;margin-top:6px}
+.picks i{position:absolute;left:0;top:-1px;height:2px;width:100%;background:var(--green);transform:scaleX(0);transform-origin:left}
+.picks [aria-pressed=true] i{transform:none}
+.run .picks [aria-pressed=true] i{animation:fill 5.4s linear both}
+@keyframes fill{from{transform:scaleX(0)}to{transform:none}}
+.schluss{text-align:center;background:linear-gradient(90deg,#eff9efde,#e3f2e6c9),url(/media/studio.webp) center 12%/cover}
+.schluss .label{justify-content:center}.schluss p{margin-inline:auto}.schluss .actions{justify-content:center}.schluss .pill{margin:0}.schluss .textlink{display:flex;margin:0}
+.schluss p.fine{max-width:78ch;margin-top:48px}
+@media(max-aspect-ratio:1/1){
+.set-d{display:none}.set-m{display:block;width:max(100cqw,60cqh);bottom:46px;mask-image:linear-gradient(transparent,#000 15%,#000 93%,transparent)}
+#abend .intro p{max-width:22ch}
+.shadeL{background:linear-gradient(#1b1518e0 12%,#1b15188c 30%,transparent 44%)}
+#abend{height:max(640px,calc(100svh - var(--bar)))}
+#abend .intro{padding-top:clamp(24px,4.4svh,64px);text-align:left}
+#abend .label{justify-content:flex-start}#abend .intro p{margin:14px 0 0}#abend .intro .actions{display:none}
+#abend h1{font-size:clamp(46px,min(13.4vw,7.6svh),104px)}
+.switches{justify-content:center;bottom:14px}.switches button{padding:0 13px;font-size:13px}.switches>div{gap:6px}
+#ruhe{width:44px;padding:0;font-size:0;border-color:#ffffff52;background:#1b151880}#ruhe:before{content:'❚❚';font-size:11px;letter-spacing:1px}#ruhe[aria-pressed=true]:before{content:'▶\FE0E';font-size:14px}
+}
+@media(max-width:800px){
+.room .split,.room.flip .split{grid-template-columns:minmax(0,1fr);gap:30px}.flip .shot{order:0}
+.shot{--z:1.42;border-radius:20px;margin-inline:-2.5%}
+.station .split{gap:26px}
+.schluss .actions{flex-direction:column;gap:22px}
+}
+@media(prefers-reduced-motion:reduce){.stage,.glow,.refresh .flash,.run .picks i{animation:none!important}#ruhe{display:none}}

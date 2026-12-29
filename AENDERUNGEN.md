@@ -1,3 +1,11 @@
+# WorkBadge Home neu gestaltet (29.12.2026)
+
+- `/home/` komplett neu im Stil der Startseite: Abendszene mit Home-Station (Lampe, Küche, Heizung schaltbar, Lichtpunkt zum Schild) und drei Räume mit je drei wechselnden Anzeigen. Dateien: `home/home.css`, `home/home.js`, `media/home/`.
+- Räume und Schild sind selbst gerenderte 3D-Bilder (Blender, Schildmodell `WorkBadge-Perlweiss.glb`). Das Zimmerfoto aus der App wurde nicht verwendet, weil seine Herkunft ungeklärt ist. Thermostat, Ablauf und Lichtpunkt sind der App-Animation nachempfunden.
+- Anzeigen folgen Inhalt und Aufbau der Schildbilder aus App 1.96.1, neu in Inter gesetzt. Beispieldaten sind erfunden. Das WLAN-Passwort steht bewusst nicht lesbar auf dem Schild.
+- „Alles zu?“ entfernt (entfällt mit App 1.96.2). Klingel-Code ist nicht erwähnt.
+- Offen: echte App-Ansichten einbauen, sobald sie freigegeben sind.
+
 # Startseite: Abschnitt „Alltag“ (29.12.2026)
 
 - Neuer Abschnitt `#alltag` nach „Funktionen“ mit drei Momenten: Morgenblatt (mit Hinweis „Kommt mit dem nächsten App-Update“), Losgeh-Wecker (Premium), Autopilot. Beim Scrollen wechseln Licht, Text und Anzeige. Dateien: `alltag.css`, `alltag.js`, `media/tag/`.
