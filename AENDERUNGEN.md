@@ -1,3 +1,9 @@
+# Neuer Produktfilm (29.12.2026)
+
+- `assets/video/workbadge-film-2027.*` ersetzt auf der Startseite den alten Film: 59 Sekunden, 1920 × 1080, neun Szenen (Studio, App, Sakko, Haustür, Küche, Wohnzimmer, Rooms am Laptop, Türschild, Schluss).
+- Kulissen selbst gerendert (Blender, Schildmodell `WorkBadge-Perlweiss.glb`), Musik eigens erzeugt, keine Fremdrechte. Rooms-Oberfläche und großes Türschild stammen aus `rooms/app/` im Demo-Modus. Der App-Bildschirm „Bausteine“ ist nach App 1.96.1 nachgebaut, die Übertragung als „Zeitraffer“ gekennzeichnet.
+- Die alten Dateien `workbadge-film.*` und `workbadge-film-hochkant.*` liegen noch im Ordner, werden aber nicht mehr eingebunden.
+
 # WorkBadge Home neu gestaltet (29.12.2026)
 
 - `/home/` komplett neu im Stil der Startseite: Abendszene mit Home-Station (Lampe, Küche, Heizung schaltbar, Lichtpunkt zum Schild) und drei Räume mit je drei wechselnden Anzeigen. Dateien: `home/home.css`, `home/home.js`, `media/home/`.
