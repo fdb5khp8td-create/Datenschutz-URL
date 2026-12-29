@@ -1,0 +1,60 @@
+/* Abschnitt „Ein Tag mit WorkBadge“ auf der Startseite */
+#alltag{background:#f7f8f6}
+.dayhead{display:grid;grid-template-columns:1.5fr 1fr;gap:7%;align-items:end;margin-bottom:clamp(36px,4vw,64px)}
+.day{display:grid;grid-template-columns:1fr auto;gap:0 32px;align-items:center}
+.sky{grid-column:1/-1;position:relative;overflow:hidden;isolation:isolate;height:clamp(380px,44vw,640px);border-radius:32px;display:grid;place-items:center;background:#f7d9bd}
+.sky>i{position:absolute;inset:0;z-index:-3;opacity:0;transition:opacity 1.4s}
+.s0{background:linear-gradient(#f3c9b0,#fbe9cf)}.s1{background:linear-gradient(#bfdcea,#f8ecd6)}.s2{background:linear-gradient(#a9d3e8,#e4f2ee)}.s3{background:linear-gradient(#8fc8e6,#dff1f3)}.s4{background:linear-gradient(#a8c9dc,#f6dfb8)}.s5{background:linear-gradient(#5a5f94,#f0a37c)}.s6{background:linear-gradient(#0b1d33,#274a5c)}
+[data-step="0"] .s0,[data-step="1"] .s1,[data-step="2"] .s2,[data-step="3"] .s3,[data-step="4"] .s4,[data-step="5"] .s5,[data-step="6"] .s6{opacity:1}
+.orb{position:absolute;z-index:-2;left:var(--x,8%);top:var(--y,62%);width:clamp(54px,7vw,104px);aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:#fff3cf;box-shadow:0 0 70px 26px #fff0c099;transition:left 1.4s cubic-bezier(.4,0,.2,1),top 1.4s cubic-bezier(.4,0,.2,1),background 1.4s,box-shadow 1.4s}
+[data-step="5"] .orb{background:#ffd29a;box-shadow:0 0 80px 30px #ffb37a88}
+[data-step="6"] .orb{background:#eef3f7;box-shadow:0 0 50px 8px #cfe0ee55}
+.town{position:absolute;inset:auto 0 0;width:100%;height:42%;z-index:-1;stroke:none}
+.town .far{fill:#7fa392;opacity:.35}.town .near{fill:#2c5a4c;opacity:.55;transition:fill 1.4s,opacity 1.4s}
+.town .lights{fill:#ffe39a;opacity:0;transition:opacity 1.4s}
+[data-step="5"] .near{fill:#243b48;opacity:.8}[data-step="6"] .near{fill:#071521;opacity:.95}
+[data-step="0"] .lights{opacity:.5}[data-step="5"] .lights{opacity:.85}[data-step="6"] .lights{opacity:1}
+#dayclock{position:absolute;top:24px;left:28px;font-size:clamp(22px,2.3vw,36px);font-weight:645;letter-spacing:-.05em;font-variant-numeric:tabular-nums;background:#ffffffe6;color:var(--ink);padding:5px 18px;border-radius:40px}
+.sky .device{--w:min(47vw,620px);width:var(--w);padding:calc(var(--w)*.085) calc(var(--w)*.11)}
+.sky .device img,.mini img{image-rendering:auto;background:#fff}
+#dayscreen{height:auto}
+.eink{animation:eink .72s steps(1) both}
+@keyframes eink{0%{filter:invert(1)}30%{filter:brightness(0)}55%{filter:brightness(0) invert(1)}80%,100%{filter:none}}
+.daytext{display:grid;margin-top:28px;min-width:0}
+.daytext>div{grid-area:1/1;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .4s,transform .4s,visibility 0s .4s}
+.daytext>div:not([aria-hidden]){opacity:1;visibility:visible;transform:none;transition:opacity .5s .15s,transform .5s .15s}
+#alltag h3{margin:0;font-size:clamp(23px,2vw,34px);font-weight:645;letter-spacing:-.05em;line-height:1.15}
+.daytext p{margin-top:8px;max-width:58ch}
+.plus{display:inline-block;vertical-align:middle;font-size:12px;font-weight:620;letter-spacing:0;line-height:1;color:#0b5d49;background:#d9efe5;border-radius:20px;padding:5px 9px;white-space:nowrap}
+.daybar{grid-column:1/-1;grid-row:3;display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-top:26px}
+.daybar button{min-height:48px;text-align:left;font-size:15px;color:#4c605a;font-variant-numeric:tabular-nums}
+.daybar i{display:block;height:4px;border-radius:4px;background:#d3dcd6;overflow:hidden;margin-bottom:9px}
+.daybar i:after{content:'';display:block;height:100%;background:var(--green);transform:scaleX(0);transform-origin:left}
+.daybar .done i:after,.daybar [aria-pressed=true] i:after{transform:none}
+.daybar [aria-pressed=true]{color:var(--green);font-weight:645}
+.playing .daybar [aria-pressed=true] i:after{animation:fill 5s linear both}
+@keyframes fill{from{transform:scaleX(0)}to{transform:none}}
+#daypause{align-self:start;margin-top:28px;border:1px solid #142a2355;border-radius:40px;height:44px;padding:0 20px;font-size:14px;font-weight:580}
+#daypause:hover{background:white}
+.cans{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:clamp(56px,6vw,100px)}
+.cans article{background:white;border-radius:24px;padding:20px 20px 26px;display:flex;flex-direction:column}
+.mini{box-sizing:content-box;position:relative;aspect-ratio:250/122;border:9px solid #e6e9e4;border-radius:14px;overflow:hidden;margin-bottom:22px;background:white}
+.mini img{position:absolute;inset:0;height:100%;opacity:0}.mini .on{opacity:1}
+.cans ul{list-style:none;padding:0;margin:14px 0 0}
+.cans li{border-top:1px solid var(--rule);padding:12px 0;font-size:16px;line-height:1.4;font-weight:450;color:#2d423b}
+.cans .plus{margin-left:4px}
+.cans .textlink{display:flex;font-size:15px;margin-top:14px}
+#alltag .daynote{font-size:14px;max-width:80ch;margin-top:26px}
+@media(max-width:1050px){.cans{grid-template-columns:1fr 1fr}}
+@media(max-width:800px){
+.dayhead{grid-template-columns:1fr;gap:0}
+.day{grid-template-columns:1fr}
+.sky{height:clamp(320px,92vw,520px);border-radius:24px}
+.sky .device{--w:min(74vw,480px)}
+#dayclock{top:16px;left:16px}
+.daybar{gap:5px;grid-row:2;margin-top:18px}.daybar button{font-size:12px;letter-spacing:-.04em}
+.daytext{margin-top:10px}
+#daypause{justify-self:start;margin-top:18px}
+}
+@media(max-width:560px){.cans{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.eink,.playing .daybar i:after{animation:none!important}}

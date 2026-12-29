@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 122" width="250" height="122" role="img" aria-label="Schild-Anzeige Musik: Beispieltitel, Beispielband">
+<rect width="250" height="122" fill="#fff"/>
+<g fill="#000" font-family="Helvetica Neue,Arial,sans-serif" font-weight="700">
+<rect width="250" height="24" fill="#000"/><text x="10" y="16" font-size="11" letter-spacing="1" fill="#fff">MUSIK</text><text x="240" y="16" font-size="10" text-anchor="end" fill="#fff">läuft gerade</text><rect x="12" y="38" width="70" height="70" rx="4"/><circle cx="47" cy="73" r="24" fill="#fff"/><circle cx="47" cy="73" r="8"/><text x="96" y="62" font-size="20">Sommertag</text><text x="96" y="82" font-size="13">Beispielband</text><path d="M96 108V98M104 108V92M112 108v-7M120 108V94M128 108v-12M136 108v-6M144 108V93" stroke="#000" stroke-width="4"/>
+</g>
+</svg>

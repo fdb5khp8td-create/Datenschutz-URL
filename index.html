@@ -8,9 +8,11 @@
 <link rel="icon" href="/assets/app-icon.png">
 
 <link rel="stylesheet" href="site.css?v=wb-status-3">
+<link rel="stylesheet" href="/assets/day.css?v=1">
 <script defer src="media/gsap.min.js"></script>
 <script defer src="media/ScrollTrigger.min.js"></script>
-<script defer src="site.js"></script>
+<script defer src="site.js?v=day-1"></script>
+<script defer src="/assets/day.js?v=1"></script>
 <link rel="canonical" href="https://workbadge.de/"><link rel="apple-touch-icon" href="/assets/app-icon.png"><meta name="apple-itunes-app" content="app-id=6820999724">
 <meta property="og:type" content="website"><meta property="og:locale" content="de_DE"><meta property="og:site_name" content="WorkBadge"><meta property="og:title" content="WorkBadge – das Namensschild, das sich selbst führt"><meta property="og:description" content="Autopilot aus dem Kalender, Begegnungen ohne Internet, E-Ink ohne Strom für die Anzeige. App kostenlos ausprobieren – auch ohne Schild."><meta property="og:url" content="https://workbadge.de/"><meta property="og:image" content="https://workbadge.de/assets/social-preview.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="WorkBadge – das digitale E-Ink-Schild für deinen Alltag"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="WorkBadge – das Namensschild, das sich selbst führt"><meta name="twitter:image" content="https://workbadge.de/assets/social-preview.jpg">
 <script defer data-domain="workbadge.de" src="https://plausible.io/js/script.outbound-links.js"></script><script>window.plausible=window.plausible||function(){(window.plausible.q=window.plausible.q||[]).push(arguments)}</script>
@@ -69,6 +71,45 @@
 <button aria-expanded="false" data-id="qr">Kontakt per QR-Code</button><p hidden>Wähle die Kontaktdaten aus, die du teilen möchtest. Dein Gegenüber kann sie mit der Kamera scannen.</p>
 </div></div>
 </div></section>
+<section id="alltag" class="pad" data-step="0">
+<div class="wrap">
+<div class="dayhead"><div><div class="label">Ein Tag mit WorkBadge</div><h2>Morgens Wetter.<br>Abends Pinnwand.</h2></div><p>Dein Schild kann mehr als deinen Namen. So kann ein Tag damit aussehen.</p></div>
+<div class="day"><div class="sky">
+<i class="s0"></i>
+<i class="s1"></i>
+<i class="s2"></i>
+<i class="s3"></i>
+<i class="s4"></i>
+<i class="s5"></i>
+<i class="s6"></i>
+<b class="orb"></b>
+<svg class="town" viewBox="0 0 1200 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path class="far" d="M0 120q150-70 330-20t340-30 300 20 230-30v160H0Z"/><path class="near" d="M0 170h70v-46l34-26 34 26v46h60v-72h70v72h390v-60h52v-30h54v90h90v-52l38-28 38 28v52h270v60H0Z"/><g class="lights"><path d="M92 134h10v12H92zM108 134h10v12h-10zM212 112h12v12h-12zM236 112h12v12h-12zM212 136h12v12h-12zM662 126h10v12h-10zM708 96h10v12h-10zM724 96h10v12h-10zM708 120h10v12h-10zM874 132h12v12h-12zM898 132h12v12h-12z"/></g></svg>
+<time id="dayclock">06:45</time>
+<div class="device"><img id="dayscreen" src="/assets/day/weather.svg" width="250" height="122" alt="Schild-Anzeige Wetter: 12 Grad, sonnig, bis 19 Grad, heute trocken"></div></div>
+<div class="daytext">
+<div><h3>Wetter</h3><p>Jacke oder Schirm? Ein Blick aufs Schild genügt.</p></div>
+<div aria-hidden="true"><h3>Losgeh-Wecker <span class="plus">Premium</span></h3><p>Das Schild sagt dir, wann du losmusst, damit du Bus oder Bahn bekommst.</p></div>
+<div aria-hidden="true"><h3>Autopilot</h3><p>Dein Meeting beginnt, die Anzeige wechselt von selbst. Der Autopilot richtet sich nach deinem Kalender.</p></div>
+<div aria-hidden="true"><h3>Begegnungen <span class="plus">Premium</span></h3><p>Treffen sich zwei WorkBadges, erkennen sie sich per Funk. Ganz ohne Internet.</p></div>
+<div aria-hidden="true"><h3>Countdown</h3><p>Bis zum Feierabend, zur Pause oder zum nächsten Termin.</p></div>
+<div aria-hidden="true"><h3>Familien-Pinnwand <span class="plus">Premium</span></h3><p>Kurze Notizen der Familie landen auf dem Schild am Kühlschrank.</p></div>
+<div aria-hidden="true"><h3>Abfallkalender</h3><p>Morgen ist Abholung? Du siehst rechtzeitig, welche Tonne rausmuss.</p></div>
+</div>
+<div class="daybar" role="group" aria-label="Tageszeit wählen">
+<button type="button" data-src="/assets/day/weather.svg" aria-pressed="true" aria-label="06:45 Uhr: Wetter"><i></i><span>06:45</span></button>
+<button type="button" data-src="/assets/day/leave.svg" aria-pressed="false" aria-label="07:50 Uhr: Losgeh-Wecker"><i></i><span>07:50</span></button>
+<button type="button" data-src="/assets/day/auto.svg" aria-pressed="false" aria-label="09:00 Uhr: Autopilot"><i></i><span>09:00</span></button>
+<button type="button" data-src="/assets/day/meet.svg" aria-pressed="false" aria-label="12:30 Uhr: Begegnungen"><i></i><span>12:30</span></button>
+<button type="button" data-src="/assets/day/count.svg" aria-pressed="false" aria-label="16:35 Uhr: Countdown"><i></i><span>16:35</span></button>
+<button type="button" data-src="/assets/home/board.svg" aria-pressed="false" aria-label="18:30 Uhr: Familien-Pinnwand"><i></i><span>18:30</span></button>
+<button type="button" data-src="/assets/home/waste.svg" aria-pressed="false" aria-label="20:15 Uhr: Abfallkalender"><i></i><span>20:15</span></button>
+</div><button type="button" id="daypause" hidden>Anhalten</button></div>
+<div class="cans">
+<article><div class="mini" aria-hidden="true"><img src="/assets/day/auto.svg" alt="" width="250" height="122" loading="lazy" class="on"><img src="/assets/day/count.svg" alt="" width="250" height="122" loading="lazy"></div><h3>Bei der Arbeit</h3><ul><li>Status mit einem Tipp</li><li>Autopilot aus dem Kalender</li><li>Countdown bis zum Termin</li><li>Firmenlogo und QR-Code</li></ul></article>
+<article><div class="mini" aria-hidden="true"><img src="/assets/home/weather.svg" alt="" width="250" height="122" loading="lazy" class="on"><img src="/assets/day/leave.svg" alt="" width="250" height="122" loading="lazy"></div><h3>Unterwegs</h3><ul><li>Wetter und Warnungen</li><li>Pollen und Luftqualität</li><li>Deine Schritte heute</li><li>Bus und Bahn mit Losgeh-Wecker <span class="plus">Premium</span></li></ul></article>
+<article><div class="mini" aria-hidden="true"><img src="/assets/home/power.svg" alt="" width="250" height="122" loading="lazy" class="on"><img src="/assets/home/climate.svg" alt="" width="250" height="122" loading="lazy"><img src="/assets/home/chores.svg" alt="" width="250" height="122" loading="lazy"><img src="/assets/home/wifi.svg" alt="" width="250" height="122" loading="lazy"></div><h3>Zu Hause</h3><ul><li>Strompreis und Abfallkalender</li><li>Haushaltsplan und Gäste-WLAN</li><li>Familien-Pinnwand <span class="plus">Premium</span></li><li>Smart-Home-Werte <span class="plus">Premium</span></li></ul><a class="textlink" href="/home/">Mehr für zu Hause <svg><use href="#arrow"/></svg></a></article>
+<article><div class="mini" aria-hidden="true"><img src="/assets/day/bingo.svg" alt="" width="250" height="122" loading="lazy" class="on"><img src="/assets/day/music.svg" alt="" width="250" height="122" loading="lazy"><img src="/assets/day/meet.svg" alt="" width="250" height="122" loading="lazy"></div><h3>Miteinander</h3><ul><li>Musik, die gerade läuft</li><li>Begegnungen von Schild zu Schild <span class="plus">Premium</span></li><li>Icebreaker-Bingo <span class="plus">Premium</span></li><li>Gedächtnisrunde <span class="plus">Premium</span></li></ul></article>
+</div><p class="daynote">Alle Anzeigen sind Beispiele. Funktionen mit „Premium“ gehören zum optionalen Monatsabo über Apple. Den aktuellen Preis siehst du vor dem Kauf im App Store.</p></div></section>
 <section id="rooms">
 <img width="1440" height="960" src="media/rooms-door-1440.webp" alt="Beispiel eines freien Besprechungsraums mit E-Ink-Türschild">
 <div class="wrap"><div class="roomcopy">
