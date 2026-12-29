@@ -1,8 +1,8 @@
 # Startseite: „Ein Tag mit WorkBadge“ (29.12.2026)
 
-- Neuer Abschnitt `#alltag` nach „Funktionen“: Schild läuft animiert durch sieben Tageszeiten, darunter vier Karten (Arbeit, Unterwegs, Zu Hause, Miteinander). Neu: `assets/day.css`, `assets/day.js`, `assets/day/*.svg`. Keine neuen Bibliotheken oder externen Dienste.
+- Neuer Abschnitt `#alltag` nach „Funktionen“: Schild läuft animiert durch sieben Tageszeiten, darunter vier Karten (Arbeit, Unterwegs, Zu Hause, Miteinander). Neu: `assets/day.css`, `assets/day.js`, `assets/day/*.png`. Keine neuen Bibliotheken oder externen Dienste.
 - Nur Funktionen aus App 1.96.1 (App Store). Noch nicht enthalten, weil erst mit der nächsten Version: Morgenblatt, Türnachricht, Fundschild, Einkaufsliste, „Pünktlich ankommen“, Abfahrten direkt vom Schild. Klingel-Code ist in der Testphase.
-- Anzeigen sind selbst gezeichnete Beispiele. Animation lässt sich anhalten und startet nicht bei reduzierter Bewegung.
+- Anzeigen (`assets/day/*.png`) sind echte Schildbilder, erzeugt mit dem Zeichencode von App 1.96.1 (250 × 122, pixelgenau 8-fach vergrößert), mit erfundenen Beispieldaten. Animation lässt sich anhalten und startet nicht bei reduzierter Bewegung.
 
 # Abo, Support, Nutzungsbedingungen, Datenschutz-Abgleich (27.11.2026, App 1.95.5)
 

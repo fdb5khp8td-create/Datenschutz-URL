@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 122" width="250" height="122" role="img" aria-label="Schild-Anzeige Begegnungen: Schön, dich zu treffen, 3 Begegnungen heute">
-<rect width="250" height="122" fill="#fff"/>
-<g fill="#000" font-family="Helvetica Neue,Arial,sans-serif" font-weight="700">
-<rect width="250" height="24" fill="#000"/><text x="10" y="16" font-size="11" letter-spacing="1" fill="#fff">BEGEGNUNG</text><text x="240" y="16" font-size="10" text-anchor="end" fill="#fff">3 heute</text><circle cx="48" cy="55" r="12" fill="#fff" stroke="#000" stroke-width="3"/><path d="M27 96a21 21 0 0 1 42 0z" fill="#fff" stroke="#000" stroke-width="3" stroke-linejoin="round"/><circle cx="202" cy="55" r="12" fill="#fff" stroke="#000" stroke-width="3"/><path d="M181 96a21 21 0 0 1 42 0z" fill="#fff" stroke="#000" stroke-width="3" stroke-linejoin="round"/><path d="M92 66a14 14 0 0 1 0 20M103 58a26 26 0 0 1 0 36M158 66a14 14 0 0 0 0 20M147 58a26 26 0 0 0 0 36" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round"/><text x="125" y="116" font-size="13" text-anchor="middle">Schön, dich zu treffen!</text>
-</g>
-</svg>

@@ -13,12 +13,13 @@
   const minutes = t => { const [h, m] = t.split(':'); return h * 60 + +m; };
   const label = m => String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(Math.round(m % 60)).padStart(2, '0');
 
-  buttons.forEach(b => {
-    // Bilder und Alternativtexte vorab laden, damit der Wechsel nicht flackert.
-    b.ready = fetch(b.dataset.src).then(r => r.text()).then(t => {
-      b.alt = (t.match(/aria-label="([^"]+)"/) || [])[1] || b.getAttribute('aria-label');
-    }).catch(() => { b.alt = b.getAttribute('aria-label'); });
-  });
+  // Bilder vorab laden, damit der Wechsel nicht flackert.
+  const preload = new IntersectionObserver(e => {
+    if (!e[0].isIntersecting) return;
+    preload.disconnect();
+    buttons.forEach(b => { new Image().src = b.dataset.src; });
+  }, { rootMargin: '600px' });
+  preload.observe(root);
 
   function place(i) {
     const x = i / (buttons.length - 1);
@@ -52,7 +53,7 @@
     place(step);
     runClock(b.textContent.trim());
     clearTimeout(swap);
-    swap = flash(screen, () => { screen.src = b.dataset.src; b.ready.then(() => { if (buttons[step] === b) screen.alt = b.alt; }); });
+    swap = flash(screen, () => { screen.src = b.dataset.src; screen.alt = b.dataset.alt; });
     schedule();
   }
 

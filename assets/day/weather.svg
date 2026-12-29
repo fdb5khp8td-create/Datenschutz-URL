@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 122" width="250" height="122" role="img" aria-label="Schild-Anzeige Wetter: 12 Grad, sonnig, bis 19 Grad, heute trocken">
-<rect width="250" height="122" fill="#fff"/>
-<g fill="#000" font-family="Helvetica Neue,Arial,sans-serif" font-weight="700">
-<rect width="250" height="24" fill="#000"/><text x="10" y="16" font-size="11" letter-spacing="1" fill="#fff">WETTER</text><text x="240" y="16" font-size="10" text-anchor="end" fill="#fff">heute</text><circle cx="38" cy="58" r="12" fill="#fff" stroke="#000" stroke-width="3"/><path d="M38 36v-5M38 85v-5M16 58h-5M65 58h-5M22 42l-4-4M58 78l-4-4M22 74l-4 4M58 38l-4 4" stroke="#000" stroke-width="3" stroke-linecap="round"/><text x="82" y="62" font-size="34">12°</text><text x="82" y="82" font-size="13">sonnig, bis 19°</text><rect y="94" width="250" height="28" fill="#000"/><text x="10" y="113" font-size="14" fill="#fff">Heute bleibt es trocken</text>
-</g>
-</svg>
