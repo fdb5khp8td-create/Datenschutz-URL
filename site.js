@@ -36,26 +36,6 @@ let touchX;
 $('#start').addEventListener('touchstart',e=>touchX=e.touches[0].clientX,{passive:true});
 $('#start').addEventListener('touchend',e=>{let dx=e.changedTouches[0].clientX-touchX;if(Math.abs(dx)>70)advance(dx>0?-1:1)},{passive:true});
 
-const modes=[['name','Name & Rolle'],['status','Arbeitsstatus'],['handy','Kalender'],['qr','Kontakt per QR-Code']];
-const template=id=>'display-'+id+'.png?v=2';
-let chosen;
-function choose(button){
-  chosen=button;
-  all('#tiles button').forEach(el=>el.setAttribute('aria-pressed',el===button));
-  replaceImage($('#preview'),template(button.dataset.id),button.textContent);
-  $('.sample small').textContent='Beispiel-Badge';
-}
-modes.forEach(([id,name])=>{
-  const tile=document.createElement('button');
-  tile.dataset.id=id;
-  tile.innerHTML='<img src="media/'+template(id)+'" alt="">'+name.replace('&','&amp;');
-  tile.onclick=()=>choose(tile);$('#tiles').append(tile);
-});
-choose($('#tiles button:nth-child(2)'));
-$('#send').onclick=()=>{
-  replaceImage($('#result'),template(chosen.dataset.id),chosen.textContent);
-  $('.sample small').textContent='Übertragen ✓';
-};
 all('[data-view]').forEach(button=>button.onclick=()=>{
   all('[data-view]').forEach(el=>el.setAttribute('aria-pressed',el===button));
   replaceImage($('.views img'),button.dataset.view+'.webp',button.textContent);
@@ -75,7 +55,7 @@ if(window.gsap && window.ScrollTrigger){
       .to('.studio',{scale:1.06,yPercent:4,ease:'none'},0)
       .to('.shade',{opacity:0},0)
       .to('.intro',{yPercent:-16,opacity:0},0);
-    all('.pad h2,#rooms h2,#einsatz h2,.phone,.sample').forEach(el=>{
+    all('.pad h2,#rooms h2,#einsatz h2').forEach(el=>{
       gsap.from(el,{y:42,opacity:0,duration:.85,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 96%'}});
     });
     for(const trigger of ['#rooms','#einsatz']){

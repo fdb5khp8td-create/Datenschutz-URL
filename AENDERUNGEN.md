@@ -1,3 +1,9 @@
+# Bereich „Vom iPhone aufs Schild“ neu, Film mit 60 Bildern pro Sekunde (29.12.2026)
+
+- `#app`: neues 3D-Schreibtischbild (`media/app/tisch-*.webp`) mit bedienbarer App „Bausteine“ auf dem iPhone. Neun Anzeigen (`media/app/*.webp`), Übertragung und E-Ink-Wechsel auf dem Schild. Dateien: `vorschau.css`, `vorschau.js`. Die alte Vorschau ist aus `site.css` und `site.js` entfernt.
+- Alle Namen, Nummern und Adressen sind Beispiele (Rufnummer aus dem Bereich, den die Bundesnetzagentur für Filme freihält).
+- `workbadge-film-2027.*` und `film-vorschau.mp4` laufen jetzt durchgehend mit 60 Bildern pro Sekunde, Scrollen und Übertragen in der App sind neu aufgenommen.
+
 # Abschnitt „Was soll dein Badge zeigen?“ entfernt (29.12.2026)
 
 - Der Menüpunkt „Funktionen“ führt jetzt zum Abschnitt `#alltag` (Anker `#funktionen` bleibt für alte Links bestehen). „Anzeigen ausprobieren“ führt zur interaktiven Vorschau bei `#app`.
