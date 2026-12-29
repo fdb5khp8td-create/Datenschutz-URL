@@ -43,7 +43,7 @@ $('#start').addEventListener('touchstart',e=>touchX=e.touches[0].clientX,{passiv
 $('#start').addEventListener('touchend',e=>{let dx=e.changedTouches[0].clientX-touchX;if(Math.abs(dx)>70)advance(dx>0?-1:1)},{passive:true});
 
 const modes=all('.choices button');
-const template=id=>'display-'+id+'.png';
+const template=id=>'display-'+id+'.png?v=2';
 let chosen;
 function choose(button){
   chosen=button;
@@ -111,7 +111,7 @@ if(window.gsap && window.ScrollTrigger){
     const gltf=await new THREELoader.GLTFLoader().parseAsync(buf,'');
     gltf.scene.scale.setScalar(1000);
     product.add(gltf.scene);
-    const map=await new T.TextureLoader().loadAsync(window.nameTexture);
+    const map=await new T.TextureLoader().loadAsync('media/display-name.png?v=2');
     map.flipY=false;map.colorSpace=T.SRGBColorSpace;
     const parts=[];
     gltf.scene.traverse(o=>{

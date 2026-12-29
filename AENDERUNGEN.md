@@ -1,7 +1,7 @@
 # Neuer Produktfilm (29.12.2026)
 
 - `assets/video/workbadge-film-2027.*` ersetzt auf der Startseite den alten Film: 59 Sekunden, 1920 × 1080, neun Szenen (Studio, App, Sakko, Haustür, Küche, Wohnzimmer, Rooms am Laptop, Türschild, Schluss).
-- Fassung 2: Name auf dem Schild größer und mittig, neue Musik (Gitarre, Marimba, Fingerschnipsen).
+- Name auf dem Schild größer, linksbündig mit gleichmäßigem Rand (auch `media/display-name.png` und 3D-Schild auf der Startseite), neue Musik (Gitarre, Marimba, Fingerschnipsen).
 - Kulissen selbst gerendert (Blender, Schildmodell `WorkBadge-Perlweiss.glb`), Musik eigens erzeugt, keine Fremdrechte. Rooms-Oberfläche und großes Türschild stammen aus `rooms/app/` im Demo-Modus. Der App-Bildschirm „Bausteine“ ist nach App 1.96.1 nachgebaut, die Übertragung als „Zeitraffer“ gekennzeichnet.
 - Die alten Dateien `workbadge-film.*` und `workbadge-film-hochkant.*` liegen noch im Ordner, werden aber nicht mehr eingebunden.
 
@@ -11,7 +11,7 @@
 - Räume und Schild sind selbst gerenderte 3D-Bilder (Blender, Schildmodell `WorkBadge-Perlweiss.glb`). Das Zimmerfoto aus der App wurde nicht verwendet, weil seine Herkunft ungeklärt ist. Thermostat, Ablauf und Lichtpunkt sind der App-Animation nachempfunden.
 - Anzeigen folgen Inhalt und Aufbau der Schildbilder aus App 1.96.1, neu in Inter gesetzt. Beispieldaten sind erfunden. Das WLAN-Passwort steht bewusst nicht lesbar auf dem Schild.
 - „Alles zu?“ entfernt (entfällt mit App 1.96.2). Klingel-Code ist nicht erwähnt.
-- Offen: echte App-Ansichten einbauen, sobald sie freigegeben sind.
+- Echte App-Ansichten werden nicht eingebaut (Entscheidung vom 29.12.2026).
 
 # Startseite: Abschnitt „Alltag“ (29.12.2026)
 
