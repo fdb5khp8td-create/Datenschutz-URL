@@ -7,17 +7,19 @@
 <meta name="description" content="Gestalte dein E-Ink-Namensschild auf dem iPhone. Entdecke WorkBadge in 3D und erfahre, wie WorkBadge Rooms Raumpläne an die Tür bringt.">
 <link rel="icon" href="/assets/app-icon.png">
 
-<link rel="stylesheet" href="site.css?v=wb-status-3">
-<link rel="stylesheet" href="alltag.css?v=2">
+<link rel="stylesheet" href="site.css?v=film-4">
+<link rel="stylesheet" href="film.css?v=1"><link rel="stylesheet" href="alltag.css?v=2">
 <script defer src="media/gsap.min.js"></script>
 <script defer src="media/ScrollTrigger.min.js"></script>
-<script defer src="site.js?v=name-2"></script>
+<script defer src="site.js?v=film-3"></script>
+<script defer src="film.js?v=1"></script>
 <script defer src="alltag.js?v=2"></script>
 <link rel="canonical" href="https://workbadge.de/"><link rel="apple-touch-icon" href="/assets/app-icon.png"><meta name="apple-itunes-app" content="app-id=6820999724">
 <meta property="og:type" content="website"><meta property="og:locale" content="de_DE"><meta property="og:site_name" content="WorkBadge"><meta property="og:title" content="WorkBadge – das Namensschild, das sich selbst führt"><meta property="og:description" content="Autopilot aus dem Kalender, Begegnungen ohne Internet, E-Ink ohne Strom für die Anzeige. App kostenlos ausprobieren – auch ohne Schild."><meta property="og:url" content="https://workbadge.de/"><meta property="og:image" content="https://workbadge.de/assets/social-preview.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="WorkBadge – das digitale E-Ink-Schild für deinen Alltag"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="WorkBadge – das Namensschild, das sich selbst führt"><meta name="twitter:image" content="https://workbadge.de/assets/social-preview.jpg">
 <script defer data-domain="workbadge.de" src="https://plausible.io/js/script.outbound-links.js"></script><script>window.plausible=window.plausible||function(){(window.plausible.q=window.plausible.q||[]).push(arguments)}</script>
 <script defer src="/assets/status-config.js"></script>
 <script defer src="/assets/status.js?v=wb-status-3"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"WorkBadge in einer Minute","description":"App, E-Ink-Schild und WorkBadge Rooms im Einsatz.","thumbnailUrl":"https://workbadge.de/assets/video/workbadge-film-2027-poster.jpg","contentUrl":"https://workbadge.de/assets/video/workbadge-film-2027.mp4","uploadDate":"2026-12-29","duration":"PT59S"}</script>
 </head>
 <body>
 <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -51,6 +53,16 @@
 <div class="controls"><div id="count" aria-live="polite">01</div><div class="line"><b></b></div>03
 <button aria-label="Vorherige Anzeige"><svg class="left"><use href="#arrow"/></svg></button><button aria-label="Nächste Anzeige"><svg><use href="#arrow"/></svg></button></div>
 </div>
+</section>
+<section id="film" aria-label="WorkBadge-Film">
+<div class="wrap filmhead"><div><div class="label">Der Film</div><h2>WorkBadge in<br>einer Minute.</h2></div><p>Vom Namensschild bis zur Bürotür: App, Schild und Rooms im Einsatz.</p></div>
+<div class="cinema" data-state="idle">
+<video class="teaser" muted loop playsinline preload="none" poster="assets/video/film-poster.webp" aria-hidden="true" tabindex="-1" width="1280" height="720"><source src="assets/video/film-vorschau.mp4" type="video/mp4"></video>
+<video class="full" playsinline preload="none" aria-label="WorkBadge-Produktfilm, 59 Sekunden, mit Musik, ohne Sprache" width="1920" height="1080"><source src="assets/video/workbadge-film-2027.webm?v=3" type="video/webm"><source src="assets/video/workbadge-film-2027.mp4?v=3" type="video/mp4"></video>
+<button type="button" class="start"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12Z"/></svg></span><b>Film abspielen</b><small>59 Sekunden, mit Ton</small></button>
+<button type="button" class="hold" aria-label="Vorschau anhalten" aria-pressed="false"></button>
+</div>
+<div class="wrap chapters" role="group" aria-label="Kapitel im Film"><button type="button" data-at="0"><i></i><span>Das Schild</span><small>0:00</small></button><button type="button" data-at="7.2"><i></i><span>Die App</span><small>0:07</small></button><button type="button" data-at="16.9"><i></i><span>Unterwegs</span><small>0:16</small></button><button type="button" data-at="26.5"><i></i><span>Zu Hause</span><small>0:26</small></button><button type="button" data-at="38.5"><i></i><span>Rooms</span><small>0:38</small></button></div>
 </section>
 <section id="entdecken">
 <div class="sticky"><div class="wrap split">
@@ -144,7 +156,7 @@
 </div></section>
 </main>
 <footer class="wrap"><a class="brand" href="#start"><img src="/assets/app-icon.png" width="36" height="36" alt=""><span>WorkBadge<b>.</b></span></a><a href="/home/">WorkBadge Home</a><a href="/status/">Status</a><a href="https://workbadge.de/support/">Support</a><a href="https://workbadge.de/impressum/">Impressum</a><a href="https://workbadge.de/datenschutz/">Datenschutz</a><a href="/nutzungsbedingungen/">Nutzungsbedingungen</a></footer>
-<dialog aria-label="WorkBadge-Produktfilm"><button aria-label="Schließen">×</button><video controls playsinline preload="none" poster="assets/video/workbadge-film-2027-poster.jpg?v=3" aria-label="WorkBadge-Produktfilm"><source src="assets/video/workbadge-film-2027.webm?v=3" type="video/webm"><source src="assets/video/workbadge-film-2027.mp4?v=3" type="video/mp4"></video></dialog>
+
 </body></html>
 
 

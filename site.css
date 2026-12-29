@@ -48,9 +48,8 @@ p{font-size:clamp(17px,1.42vw,23px);line-height:1.55;letter-spacing:-.025em;font
 .specs span+span{border-left:1px solid #143d3536;padding-left:23px}
 .controls{gap:12px;color:white;font-variant-numeric:tabular-nums;text-shadow:0 1px 5px #143327;font-size:15px}
 .line{width:72px;background:#ffffff61;height:2px}.line b{display:block;background:white;width:33.33%;height:100%;transition:width .4s}
-.controls button,dialog button{display:grid;place-items:center;width:46px;height:46px;border:1px solid #ffffff96;border-radius:50%;background:#ffffff24;backdrop-filter:blur(12px)}
-.controls button:first-of-type{margin-left:14px}
-.controls button:hover,dialog button:hover{background:white;color:var(--ink)}
+.controls button,.controls button:first-of-type{margin-left:14px}
+.controls button:hover{background:white;color:var(--ink)}
 .split{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:7%}
 .pad{padding:clamp(88px,10vw,190px) 0}
 h2{font-size:clamp(48px,5.25vw,100px)}
@@ -99,11 +98,6 @@ dd{text-align:right;font-weight:420}
 #kontakt{text-align:center;background:linear-gradient(90deg,#eff9efde,#e3f2e6c9),url(media/studio.webp) center 12%/cover}
 #kontakt p{margin-inline:auto;max-width:none}#kontakt .label{justify-content:center}
 footer{padding:36px 0;gap:24px;font-size:14px}footer .brand{margin-right:auto}
-dialog{padding:0;border:none;width:min(960px,94vw);background:#102e27;border-radius:20px;overflow:visible}
-dialog::backdrop{background:#071d19de;backdrop-filter:blur(12px)}
-dialog video{max-height:76svh;border-radius:18px}
-dialog button{position:absolute;right:0;top:-54px;color:white;font-size:25px}
-body:has(dialog[open]){overflow:hidden}
 @media(max-width:1050px){
 .wrap{width:90%}
 nav{gap:20px;font-size:14px}

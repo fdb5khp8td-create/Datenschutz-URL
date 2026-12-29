@@ -1,3 +1,8 @@
+# Film als eigener Bereich (29.12.2026)
+
+- Neuer Abschnitt `#film` direkt unter dem Einstieg: lautlose Vorschau (`assets/video/film-vorschau.mp4`, 1 MB, erst beim Heranscrollen geladen), Film mit Ton an Ort und Stelle, fünf Kapitel. Dateien: `film.css`, `film.js`. Das frühere Fenster (`dialog`) entfällt, „Film ansehen“ führt jetzt hierher.
+- Bei reduzierter Bewegung oder Datensparmodus läuft keine Vorschau, es bleibt das Standbild.
+
 # Neuer Produktfilm (29.12.2026)
 
 - `assets/video/workbadge-film-2027.*` ersetzt auf der Startseite den alten Film: 59 Sekunden, 1920 × 1080, neun Szenen (Studio, App, Sakko, Haustür, Küche, Wohnzimmer, Rooms am Laptop, Türschild, Schluss).

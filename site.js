@@ -17,16 +17,10 @@ document.addEventListener('click',e=>{if(!burger.contains(e.target))toggle(false
 document.addEventListener('keydown',e=>{if(e.key==='Escape' && menu.classList.contains('open')){toggle(false);burger.focus()}});
 function updateMenu(){
   const current=all('main section').filter(s=>s.getBoundingClientRect().top<=innerHeight*.35).pop();
-  const id=current?.classList.contains('route')?'rooms':({entdecken:'start',alltag:'funktionen',einsatz:'app'})[current?.id]||current?.id;
+  const id=current?.classList.contains('route')?'rooms':({film:'start',entdecken:'start',alltag:'funktionen',einsatz:'app'})[current?.id]||current?.id;
   all('nav a').forEach(a=>a.classList.toggle('active',a.hash==='#'+id));
 }
 addEventListener('scroll',updateMenu,{passive:true});updateMenu();
-
-const film=$('dialog'), video=$('video');
-$('#play').onclick=()=>{film.showModal();video.play().catch(()=>{})};
-$('dialog button').onclick=()=>film.close();
-film.onclick=e=>{if(e.target===film)film.close()};
-film.onclose=()=>video.pause();
 
 const slides=[['badge.webp',$('#heroBadge').alt],['product-status.webp','Hinweis – Bitte kurz anklopfen'],['product-focus.webp','Fokuszeit mit Countdown']];
 let slide=0;
