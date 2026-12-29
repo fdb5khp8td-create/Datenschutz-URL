@@ -1,0 +1,66 @@
+/* Abschnitt „Alltag“: ein Schild, drei Momente. Gesteuert von alltag.js. */
+#alltag{height:380svh;overflow:visible;background:#dcebe1;--fg:var(--ink);--soft:#3d514b;--accent:var(--green)}
+#alltag[data-scene="2"]{--fg:#fff;--soft:#dfeae5;--accent:#8cdcbc}
+.moment{position:sticky;top:var(--bar);height:calc(100svh - var(--bar));overflow:hidden;isolation:isolate}
+.light,.light>*{position:absolute;inset:0}
+.light{z-index:-1}
+.wall{inset:-6%!important;will-change:transform}
+.wall img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:100% 40%}
+.veil{background:linear-gradient(90deg,#fffdf6b8 8%,#fffdf600 52%)}
+.dusk{background:linear-gradient(115deg,#0c2a24 20%,#17433a);opacity:0}
+.lamp{background:radial-gradient(ellipse 44% 58% at 70% 46%,#ffce8a70,#ffce8a1c 58%,transparent 76%);opacity:0}
+.scene{height:100%;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:center;gap:4%}
+.words{display:grid;align-items:center;color:var(--fg);transition:color .7s}
+.words>div{grid-area:1/1;visibility:hidden;transition:visibility 0s .4s}
+.words>div>*{opacity:0;transform:translateY(-18px);transition:opacity .35s,transform .4s cubic-bezier(.4,0,1,1),color .7s}
+.words .now{visibility:visible;transition-delay:0s}
+.words .now>*{opacity:1;transform:none;transition:opacity .7s .28s,transform .9s .28s cubic-bezier(.16,1,.3,1),color .7s}
+.words .now~div>*{transform:translateY(26px)}
+.words .now h2{transition-delay:.34s,.34s,0s}.words .now p{transition-delay:.42s,.42s,0s}.words .now small{transition-delay:.5s,.5s,0s}
+.words .label{color:var(--accent)}
+.words h2{font-size:clamp(44px,min(5vw,10.5svh),94px)}
+.words p{color:var(--soft);max-width:31ch}
+.words small{display:block;margin-top:18px;font-size:14px;color:var(--soft)}
+.tag{perspective:1500px}
+.hang{position:relative;width:104%;will-change:transform}
+.hang img{width:100%;height:auto}
+.hang .body{position:relative;transition:filter 1s}
+[data-scene="2"] .hang .body{filter:brightness(.93) sepia(.14)}
+.hang .ink,.hang .black{position:absolute;inset:0}
+.hang .cast{position:absolute;left:-15.15%;top:-24.81%;width:130.30%;max-width:none}
+.ink{opacity:0}.ink.now{opacity:1}
+.black{opacity:0}
+.refresh .black{animation:refresh .84s linear both}
+@keyframes refresh{0%{opacity:0}16%,30%{opacity:.94}44%,54%{opacity:.06}66%,74%{opacity:.5}100%{opacity:0}}
+.steps{position:absolute;bottom:clamp(20px,4.5svh,46px);left:0;display:flex;gap:clamp(14px,2vw,30px)}
+.steps button{position:relative;width:clamp(88px,9vw,140px);min-height:44px;text-align:left;font-size:14px;color:var(--soft);transition:color .7s}
+.steps [aria-pressed=true]{color:var(--fg);font-weight:620}
+.steps i{position:absolute;inset:auto 0 4px;height:2px;background:color-mix(in srgb,var(--fg) 22%,transparent);overflow:hidden}
+.steps i:after{content:'';position:absolute;inset:0;background:var(--accent);transform:scaleX(var(--p,0));transform-origin:left}
+.more{background:#f7f8f6;padding:clamp(30px,3.4vw,54px) 0}
+.more .wrap{display:flex;justify-content:space-between;align-items:center;gap:30px}
+.more p,.more .textlink{margin:0;display:flex;align-items:center}
+.more p{max-width:none;font-size:clamp(16px,1.2vw,20px)}
+.more .textlink{white-space:nowrap}
+/* Ohne Scroll-Animation: Schaltflächen wechseln die Szene */
+#alltag.still{height:auto}
+.still .moment{position:relative;top:0;height:auto;min-height:620px}
+.still .scene{min-height:620px;padding:70px 0 100px}
+.still .steps [aria-pressed=true]{--p:1}
+@media(max-width:800px),(max-aspect-ratio:1/1){
+#alltag{height:340svh}
+.scene{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;gap:0;padding-top:clamp(26px,5svh,56px)}
+.words{align-items:start}
+.words h2{font-size:clamp(40px,min(11.4vw,7.4svh),92px)}
+.words p{font-size:clamp(16px,min(4.2vw,2.4svh),24px);margin-top:16px}
+.words small{margin-top:12px;font-size:13px}
+.tag{align-self:center;padding-bottom:66px}
+.hang{width:106%;margin-left:-3%}
+.wall img{object-position:62% 40%}
+.veil{background:linear-gradient(#fffdf6cc 22%,#fffdf600 58%)}
+.lamp{background:radial-gradient(ellipse 80% 38% at 50% 66%,#ffce8a70,#ffce8a1c 58%,transparent 76%)}
+.steps{right:0;bottom:16px}.steps button{flex:1;width:auto}
+.still .scene{gap:34px}
+.more .wrap{flex-direction:column;align-items:flex-start;gap:16px}
+}
+@media(prefers-reduced-motion:reduce){.refresh .black{animation:none}}
