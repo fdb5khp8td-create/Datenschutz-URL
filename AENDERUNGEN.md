@@ -1,3 +1,7 @@
+# Abschnitt „Was soll dein Badge zeigen?“ entfernt (29.12.2026)
+
+- Der Menüpunkt „Funktionen“ führt jetzt zum Abschnitt `#alltag` (Anker `#funktionen` bleibt für alte Links bestehen). „Anzeigen ausprobieren“ führt zur interaktiven Vorschau bei `#app`.
+
 # Film als eigener Bereich (29.12.2026)
 
 - Neuer Abschnitt `#film` direkt unter dem Einstieg: lautlose Vorschau (`assets/video/film-vorschau.mp4`, 1 MB, erst beim Heranscrollen geladen), Film mit Ton an Ort und Stelle, fünf Kapitel. Dateien: `film.css`, `film.js`. Das frühere Fenster (`dialog`) entfällt, „Film ansehen“ führt jetzt hierher.

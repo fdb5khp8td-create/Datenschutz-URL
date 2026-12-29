@@ -36,7 +36,7 @@ let touchX;
 $('#start').addEventListener('touchstart',e=>touchX=e.touches[0].clientX,{passive:true});
 $('#start').addEventListener('touchend',e=>{let dx=e.changedTouches[0].clientX-touchX;if(Math.abs(dx)>70)advance(dx>0?-1:1)},{passive:true});
 
-const modes=all('.choices button');
+const modes=[['name','Name & Rolle'],['status','Arbeitsstatus'],['handy','Kalender'],['qr','Kontakt per QR-Code']];
 const template=id=>'display-'+id+'.png?v=2';
 let chosen;
 function choose(button){
@@ -45,15 +45,10 @@ function choose(button){
   replaceImage($('#preview'),template(button.dataset.id),button.textContent);
   $('.sample small').textContent='Beispiel-Badge';
 }
-modes.forEach(button=>{
-  const id=button.dataset.id;
-  button.onclick=()=>{
-    modes.forEach(el=>{el.setAttribute('aria-expanded',el===button);el.nextElementSibling.hidden=el!==button});
-    replaceImage($('#display'),template(id),button.textContent);
-  };
+modes.forEach(([id,name])=>{
   const tile=document.createElement('button');
   tile.dataset.id=id;
-  tile.innerHTML='<img src="media/'+template(id)+'" alt="">'+button.textContent;
+  tile.innerHTML='<img src="media/'+template(id)+'" alt="">'+name.replace('&','&amp;');
   tile.onclick=()=>choose(tile);$('#tiles').append(tile);
 });
 choose($('#tiles button:nth-child(2)'));
