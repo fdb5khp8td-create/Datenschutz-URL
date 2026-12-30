@@ -31,9 +31,11 @@
 .filmhead{grid-template-columns:1fr;gap:18px}
 .start{column-gap:14px;padding:16px;background:linear-gradient(8deg,#04120ee0,#04120e8f 30%,transparent 62%)}
 .start small{color:#fff}
-.cinema{width:94%}
+#film{padding:72px 0}
+.filmhead{gap:16px;margin-bottom:32px}#film p{margin:0}
+.cinema{width:90%}
 .start b{font-size:18px}
-.chapters{display:flex;overflow-x:auto;gap:12px;width:100%;padding:0 5% 6px;scroll-snap-type:x proximity;scrollbar-width:none}
-.chapters::-webkit-scrollbar{display:none}
-.chapters button{flex:0 0 118px;scroll-snap-align:start;scroll-margin-left:5vw}
+.chapters{gap:8px;margin-top:20px}
+.chapters button{font-size:clamp(10.5px,3.15vw,16px);letter-spacing:-.03em;white-space:nowrap}.chapters i{margin-bottom:9px}
+.chapters small{display:none}
 }

@@ -58,7 +58,7 @@ p.fine{font-size:14px;line-height:1.6;margin-top:22px}.station p.fine{color:#b9c
 .run .picks [aria-pressed=true] i{animation:fill 5.4s linear both}
 @keyframes fill{from{transform:scaleX(0)}to{transform:none}}
 .schluss{text-align:center;background:linear-gradient(90deg,#eff9efde,#e3f2e6c9),url(/media/studio.webp) center 12%/cover}
-.schluss .label{justify-content:center}.schluss p{margin-inline:auto}.schluss .actions{justify-content:center}.schluss .pill{margin:0}.schluss .textlink{display:flex;margin:0}
+.schluss .label{justify-content:center}.schluss p{margin-inline:auto}.schluss .actions{justify-content:center}.schluss:not(#start) .actions .pill{margin:0}.schluss .textlink{display:flex;margin:0}
 .schluss p.fine{max-width:78ch;margin-top:48px}
 @media(max-aspect-ratio:1/1){
 .set-d{display:none}.set-m{display:block;width:max(100cqw,60cqh);bottom:46px;mask-image:linear-gradient(transparent,#000 15%,#000 93%,transparent)}
@@ -73,8 +73,8 @@ p.fine{font-size:14px;line-height:1.6;margin-top:22px}.station p.fine{color:#b9c
 }
 @media(max-width:800px){
 .room .split,.room.flip .split{grid-template-columns:minmax(0,1fr);gap:30px}.flip .shot{order:0}
-.shot{--z:1.42;border-radius:20px;margin-inline:-2.5%}
+.shot{--z:1.42;border-radius:20px}
 .station .split{gap:26px}
-.schluss .actions{flex-direction:column;gap:22px}
+.schluss .actions{flex-direction:column;gap:22px;margin-top:28px}.schluss p{text-wrap:balance}
 }
 @media(prefers-reduced-motion:reduce){.stage,.glow,.refresh .flash,.run .picks i{animation:none!important}#ruhe{display:none}}

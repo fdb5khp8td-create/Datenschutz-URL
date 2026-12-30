@@ -1,3 +1,7 @@
+# Abstände am Handy (30.12.2026)
+
+- Einheitliche Abstände auf Start- und Home-Seite (Abschnitt 72, Text 16, Knopf 28 Punkte). Bilder bei Rooms und „Im Einsatz“ kleben nicht mehr am Text, Film und Raumbilder stehen bündig, alle fünf Filmkapitel sind sichtbar.
+
 # Dunkelmodus und zwei Abschnitte entfernt (30.12.2026)
 
 - Startseite: Abschnitte „Ein paar Fragen“ (`#einrichten`) und „Kostenlos & Premium“ (`#premium`) samt Menüpunkt „Premium“ auf Wunsch entfernt. Ebenso „Gut zu wissen“ (`#fragen`), damit entfällt `neu.css`. Bitte nicht wieder einbauen. Die Bilder in `media/start/` werden nicht mehr eingebunden.

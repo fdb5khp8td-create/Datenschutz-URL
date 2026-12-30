@@ -52,6 +52,6 @@
 
   if (window.gsap && window.ScrollTrigger) gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
     gsap.from('.filmhead > *', { y: 42, opacity: 0, duration: .85, stagger: .12, ease: 'power3.out', scrollTrigger: { trigger: '.filmhead', start: 'top 90%' } });
-    gsap.fromTo(box, { scale: .84, y: 60 }, { scale: 1, y: 0, ease: 'none', scrollTrigger: { trigger: box, start: 'top bottom', end: 'top 32%', scrub: .5 } });
+    if (matchMedia('(min-width: 801px)').matches) gsap.fromTo(box, { scale: .84, y: 60 }, { scale: 1, y: 0, ease: 'none', scrollTrigger: { trigger: box, start: 'top bottom', end: 'top 32%', scrub: .5 } });
   });
 })();

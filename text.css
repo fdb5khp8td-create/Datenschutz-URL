@@ -7,7 +7,7 @@
 .legal h2{font-size:clamp(23px,2vw,29px);letter-spacing:-.045em;line-height:1.2;margin:52px 0 12px;scroll-margin-top:100px}
 .legal h3{font-size:19px;letter-spacing:-.03em;margin:30px 0 8px}
 .legal p,.legal li,.legal address{font-size:17px;line-height:1.65;letter-spacing:-.015em;color:#3d514b;font-weight:430;font-style:normal;max-width:none;overflow-wrap:break-word}
-.legal p{margin:0 0 16px}.legal .intro{font-size:19px;margin-top:20px}
+.legal p{margin:0 0 16px}.legal .intro{font-size:19px;margin-top:20px;padding:0}
 .legal ul,.legal ol{padding-left:22px;margin:14px 0}.legal li{margin:9px 0}
 .legal strong{color:var(--ink);font-weight:620}
 .legal-content a{color:var(--green);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}

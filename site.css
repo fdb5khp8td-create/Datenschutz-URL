@@ -126,10 +126,15 @@ h2{font-size:clamp(42px,10.5vw,66px)}
 #model{width:min(100%,52svh);margin:auto}
 #entdecken p{font-size:16px;margin-top:16px}
 .textlink{margin-top:20px}
-.pad{padding:76px 0}
-#rooms,#einsatz{display:block;padding:70px 0 0;min-height:0}
+/* Einheitliche Abstände am Handy: Abschnitt 72, Text 16, Knopf 28, Bild 60 (es zoomt leicht) */
+p{margin-top:16px}
+section:not(#start) .pill{margin-top:28px}
+.pad{padding:72px 0}
+#technik dl{margin-top:28px}#technik .split{gap:12px}
+#kontakt p{text-wrap:balance}
+#rooms,#einsatz{padding:72px 0 0;min-height:0}
 #rooms{background:#f5f4ed}
-#rooms>img,#einsatz>img{width:100%;height:auto;position:relative;margin-top:28px;max-height:62svh}
+#rooms>img,#einsatz>img{width:100%;height:auto;position:relative;margin-top:60px;max-height:62svh}
 #rooms:before,#einsatz:before{display:none}
 #rooms,#einsatz{display:flex;flex-direction:column-reverse}
 .roomcopy,#einsatz .wrap p{width:100%}

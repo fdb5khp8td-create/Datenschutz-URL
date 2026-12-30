@@ -23,7 +23,7 @@
 .hint .tiles button:nth-child(3),.call .isend{animation:hint 2.2s ease-in-out infinite}
 @keyframes hint{0%,70%,100%{box-shadow:0 0 0 0 #0f665470}35%{box-shadow:0 0 0 10px #0f665400}}
 @media(max-width:800px),(max-aspect-ratio:1/1){
-#app{display:block;height:auto;padding:70px 0 0;background:linear-gradient(#f4f3ec 40%,#b98a5b)}
+#app{display:block;height:auto;padding:72px 0 0;background:linear-gradient(#f4f3ec 40%,#b98a5b)}
 #app:before{display:none}
 .apptext p{width:auto;max-width:36ch;margin-top:16px}
 .deskbox{position:relative;inset:auto;z-index:0;width:min(100%,560px);aspect-ratio:900/1500;margin:20px auto 0;container-type:normal;overflow:visible;-webkit-mask-image:linear-gradient(transparent,#000 7%);mask-image:linear-gradient(transparent,#000 7%)}
