@@ -1,3 +1,8 @@
+# App-Vorschau wie in der App 1.96.2 (30.12.2026)
+
+- `#app`: Das iPhone zeigt jetzt die echte Bausteine-Seite mit Automatik-Karte, allen Kacheln (Home 14, WorkBadge 8) und den Farben der App. Neuer Umschalter „WorkBadge / Home“ (`.areas`). Schildbilder stammen aus der echten App.
+- Weiterhin auf eine Bildfläche gezeichnet (Schutz vor Dunkelmodus-Browsern). Die Bauteile `media/app/ui-*.webp` rechnet `output/Webseite-Entwurf-App-Vorschau/teile.mjs` aus dem HTML-Entwurf.
+
 # Abstände am Handy (30.12.2026)
 
 - Einheitliche Abstände auf Start- und Home-Seite (Abschnitt 72, Text 16, Knopf 28 Punkte). Bilder bei Rooms und „Im Einsatz“ kleben nicht mehr am Text, Film und Raumbilder stehen bündig, alle fünf Filmkapitel sind sichtbar.

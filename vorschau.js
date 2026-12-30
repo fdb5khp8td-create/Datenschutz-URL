@@ -4,6 +4,7 @@
   if (!desk) return;
   const $ = s => desk.querySelector(s), calm = matchMedia('(prefers-reduced-motion: reduce)');
   const ios = $('.ios'), plate = $('.plate'), tiles = [...desk.querySelectorAll('.tiles button')], send = $('.isend');
+  const areas = [...document.querySelectorAll('.areas button')];
   const geo = JSON.parse(desk.dataset.geo), tall = matchMedia('(max-width:800px),(max-aspect-ratio:1/1)');
 
   // Rechteck w × h auf vier Bildecken abbilden
@@ -25,7 +26,7 @@
   const canvas = $('.spark'), ctx = canvas.getContext('2d');
   function layout() {
     const g = geo[tall.matches ? 'm' : 'd'];
-    place(ios, 390, 849, g.phone); place(plate, 1000, 488, g.badge);
+    place(ios, 402, 874, g.phone); place(plate, 1000, 488, g.badge);
     const d = Math.min(2, devicePixelRatio); canvas.width = desk.clientWidth * d; canvas.height = desk.clientHeight * d; ctx.setTransform(d, 0, 0, d, 0, 0);
     desk.classList.add('ready');
   }
@@ -53,13 +54,19 @@
   // ---- Bildschirm zeichnen ----
   // Kein HTML, sondern Bildfläche: So bleibt die App hell wie auf dem echten iPhone, egal was der Browser umfärbt.
   const K = 2.5, screen = $('.iscreen'), c = screen.getContext('2d'), pc = plate.getContext('2d');
-  const TX = [18, 139.3, 260.7], TY = [333.8, 431.3, 528.7], DOWN = 309; // Kacheln, Scrollweg zur Vorschau
-  const pics = {}, UI = ['grund', 'inhalt', 'karte', 'oben', 'tab', 'knopf'];
-  const load = name => pics[name] ||= new Promise(ok => { const i = new Image(); i.onload = () => { pics[name].img = i; ok(i); }; i.onerror = () => ok(); i.src = `media/app/${name}.webp?v=2`; });
+  // Maße aus der App 1.96.2. LOOK: Scrollweg oben (Automatik), Kacheln, Vorschaukarte
+  const AREAS = {
+    home: { base: '244,244,240', tint: '#344280', card: 1166.9, chosen: 'morgenblatt' },
+    work: { base: '245,245,237', tint: '#0f6654', card: 949.9, chosen: 'j-name' }
+  };
+  const look2 = a => a.card + 305.2 - 675;
+  const pics = {}, UI = ['grund', 'inhalt', 'aktiv', 'tab', 'knopf'];
+  const load = name => pics[name] ||= new Promise(ok => { const i = new Image(); i.onload = () => { pics[name].img = i; ok(i); }; i.onerror = () => ok(); i.src = `media/app/${name}.webp?v=3`; });
+  const loadArea = id => Promise.all(UI.map(n => load(`ui-${id}-${n}`)));
   const pic = name => pics[name]?.img;
-  const s = { chosen: 'name', shown: 'name', y: 0, p: 1, st: 0, a: '', b: '', bar: false, pill: '✓ Auf dem Schild', ok: true };
-  const tile = id => tiles.find(t => t.dataset.id === id);
-  tiles.forEach((t, i) => { t.style.left = TX[i % 3] + 'px'; t.style.top = TY[i / 3 | 0] + 'px'; });
+  const s = { area: 'home', chosen: 'morgenblatt', shown: 'morgenblatt', y: 0, p: 1, st: 0, a: '', b: '', bar: false, pill: '✓ Auf dem Schild', ok: true, fade: 0 };
+  const tile = id => tiles.find(t => t.dataset.id === id && t.parentElement.dataset.area === s.area);
+  const before = document.createElement('canvas'); before.width = screen.width; before.height = screen.height;
 
   const box = (x, y, w, h, r) => { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); };
   const put = (name, x, y) => { const i = pic(name); if (i) c.drawImage(i, x, y, i.naturalWidth / K, i.naturalHeight / K); };
@@ -69,43 +76,46 @@
   const paint = () => { if (!queued) { queued = true; requestAnimationFrame(draw); } };
   function draw() {
     queued = false;
-    if (!pic('ui-grund')) return;
-    const t = tile(s.chosen), n = tiles.indexOf(t);
-    c.setTransform(K, 0, 0, K, 0, 0); c.fillStyle = '#050606'; c.fillRect(0, 0, 390, 849);
-    c.save(); box(1.5, 1.5, 387, 846, 48.5); c.clip();
-    put('ui-grund', 0, 0);
-    // Scrollender Inhalt
-    c.save(); c.translate(0, -s.y); put('ui-inhalt', 0, 90);
-    const x = TX[n % 3], y = TY[n / 3 | 0], g = c.createLinearGradient(x, y, x + 111, y + 60);
-    g.addColorStop(0, '#2f9d6e'); g.addColorStop(.5, '#9fe0c5'); g.addColorStop(1, '#f0b95a');
-    c.strokeStyle = g; c.lineWidth = 2.4; box(x, y, 111.3, 87.5, 14); c.stroke();
-    c.fillStyle = '#0F6654'; c.beginPath(); c.arc(x + 105, y + 4, 10, 0, 7); c.fill();
-    c.strokeStyle = '#fff'; c.lineWidth = 1.8; c.lineCap = c.lineJoin = 'round'; c.beginPath(); c.moveTo(x + 101, y + 4.300); c.lineTo(x + 104, y + 7.200); c.lineTo(x + 109.200, y + 1); c.stroke();
+    const A = AREAS[s.area], ui = `ui-${s.area}-`;
+    if (!pic(ui + 'grund')) return;
+    const t = tile(s.chosen), x = parseFloat(t.style.left), y = parseFloat(t.style.top), card = A.card;
+    c.setTransform(K, 0, 0, K, 0, 0); c.fillStyle = '#050606'; c.fillRect(0, 0, 402, 874);
+    c.save(); box(1.5, 1.5, 399, 871, 50.5); c.clip();
+    put(ui + 'grund', 0, 0);
+    // Scrollender Inhalt, gewählte Kachel aus der zweiten Fassung
+    c.save(); c.translate(0, -s.y); put(ui + 'inhalt', 0, 122);
+    const on = pic(ui + 'aktiv');
+    if (on) c.drawImage(on, (x - 1) * K, (y - 605) * K, 117.7 * K, 101 * K, x - 1, y - 1, 117.7, 101);
     // Vorschaukarte
-    put('ui-karte', 0, 632.2);
-    text(t.dataset.name, 33, 693.5, 19, 700, '#000'); text(t.dataset.sub, 195, 918, 13.5, 450, '#7c7c82', 'center');
-    c.font = '650 12px Inter, Arial, sans-serif'; if ('letterSpacing' in c) c.letterSpacing = '-.3px';
-    const w = c.measureText(s.pill).width + 20; c.fillStyle = s.ok ? '#d8efe4' : '#fdebd0'; box(357 - w, 660.8, w, 30, 15); c.fill();
-    text(s.pill, 367 - w, 680, 12, 650, s.ok ? '#0F6654' : '#935208');
-    const ink = pic(s.chosen);
+    put('ui-karte', 0, card - 11.9);
+    const signs = pic('ui-symbole'); if (signs) c.drawImage(signs, tiles.indexOf(t) * 50, 0, 50, 50, 29.5, card + 12.4, 20, 20);
+    text(t.dataset.name, 32, card + 53, 20, 700, '#000'); text(t.dataset.sub, 201, card + 287.5, 13, 400, '#7c7c82', 'center');
+    c.font = '600 12.5px Inter, Arial, sans-serif'; if ('letterSpacing' in c) c.letterSpacing = '-.3px';
+    const w = c.measureText(s.pill).width + 20; c.fillStyle = s.ok ? '#d6f4dd' : '#ffeacc'; box(327 - w, card + 14, w, 26, 13); c.fill();
+    text(s.pill, 337 - w, card + 31.4, 12.5, 600, s.ok ? '#1f8a3b' : '#a85a00');
+    const ink = pic(s.chosen), iy = card + 97.5;
     if (ink) { // Bild baut sich zeilenweise auf
-      if (s.p < 1) { c.globalAlpha = .22; c.drawImage(ink, 62.2, 736.4, 265.7, 129.7); c.globalAlpha = 1; }
-      const h = ink.naturalHeight * s.p; if (h >= 1) c.drawImage(ink, 0, 0, ink.naturalWidth, h, 62.2, 736.4, 265.7, 129.7 * s.p);
+      if (s.p < 1) { c.globalAlpha = .22; c.drawImage(ink, 57.4, iy, 287.3, 140.2); c.globalAlpha = 1; }
+      const h = ink.naturalHeight * s.p; if (h >= 1) c.drawImage(ink, 0, 0, ink.naturalWidth, h, 57.4, iy, 287.3, 140.2 * s.p);
     }
     c.restore();
+    // Kopfzeile: oben durchsichtig, beim Scrollen hell hinterlegt
+    const veil = Math.min(1, s.y / 40), v = c.createLinearGradient(0, 0, 0, 124);
+    v.addColorStop(0, `rgba(${A.base},${veil})`); v.addColorStop(.88, `rgba(${A.base},${veil})`); v.addColorStop(1, `rgba(${A.base},0)`); c.fillStyle = v; c.fillRect(0, 0, 402, 124);
     put('ui-oben', 0, 0);
     // Leiste mit Knopf und Fortschritt
-    const e = s.st, top = 681 - e;
-    c.save(); c.shadowColor = '#00000022'; c.shadowBlur = 26 * K; c.shadowOffsetY = 8 * K; c.fillStyle = '#fffffff2'; box(16, top, 358, 757 - top, 26); c.fill(); c.restore();
+    const e = s.st, top = 700 - e;
+    c.save(); c.shadowColor = '#1c254a22'; c.shadowBlur = 24 * K; c.shadowOffsetY = 8 * K; c.fillStyle = '#ffffffeb'; box(16, top, 370, 772 - top, 27); c.fill(); c.restore();
     if (e > 4) {
-      c.globalAlpha = Math.min(1, e / 27); text(s.a, 31, top + 25, 13, 620, '#0F6654'); text(s.b, 359, top + 25, 13, 620, '#0F6654', 'right');
-      if (s.bar) { c.fillStyle = '#0f665426'; box(30, top + 38, 330, 5, 2.5); c.fill(); c.save(); c.clip(); c.fillStyle = '#0F6654'; c.fillRect(30, top + 38, 330 * s.p, 5); c.restore(); }
+      c.globalAlpha = Math.min(1, e / 27); text(s.a, 31, top + 25, 13, 620, A.tint); text(s.b, 371, top + 25, 13, 620, A.tint, 'right');
+      if (s.bar) { c.fillStyle = '#0f665426'; box(30, top + 38, 342, 5, 2.5); c.fill(); c.save(); c.clip(); c.fillStyle = A.tint; c.fillRect(30, top + 38, 342 * s.p, 5); c.restore(); }
       c.globalAlpha = 1;
     }
-    if (s.bar) c.globalAlpha = .55; put('ui-knopf', 30, 693); c.globalAlpha = 1;
-    put('ui-tab', 0, 730);
-    const l = c.createLinearGradient(0, 0, 250, 150); l.addColorStop(0, '#ffffff26'); l.addColorStop(1, '#ffffff00'); c.fillStyle = l; c.fillRect(0, 0, 390, 849); // Glas
+    if (s.bar) c.globalAlpha = .55; put(ui + 'knopf', 28, 710); c.globalAlpha = 1;
+    put(ui + 'tab', 0, 764);
+    const l = c.createLinearGradient(0, 0, 250, 150); l.addColorStop(0, '#ffffff26'); l.addColorStop(1, '#ffffff00'); c.fillStyle = l; c.fillRect(0, 0, 402, 874); // Glas
     c.restore();
+    if (s.fade) { c.globalAlpha = s.fade; c.drawImage(before, 0, 0, 402, 874); c.globalAlpha = 1; } // Bereich überblenden
   }
 
   // Schild: Tinte und E-Ink-Wechsel
@@ -124,27 +134,40 @@
   const flashAt = p => { const k = [[0, 0], [.16, .94], [.3, .94], [.44, .06], [.54, .06], [.66, .5], [.74, .5], [1, 0]]; const i = Math.max(1, k.findIndex(a => a[0] >= p)); const [a, b] = [k[i - 1], k[i]]; return a[1] + (b[1] - a[1]) * (p - a[0]) / (b[0] - a[0]); };
 
   let job = 0, move = 0;
-  const layer = $('.tiles'); layer.style.transition = 'none';
-  function look(down) {
-    const id = ++move, from = s.y, to = down ? DOWN : 0;
-    if (from !== to) run(850, p => { if (id !== move) return; s.y = from + (to - from) * soft(p); layer.style.transform = `translate3d(0,${-s.y}px,0)`; paint(); });
+  const layers = [...desk.querySelectorAll('.tiles')];
+  const shift = y => { s.y = y; layers.forEach(el => { el.style.transform = `translate3d(0,${-y}px,0)`; }); paint(); };
+  function look(to) { // 0 = ganz oben, 1 = Kacheln, 2 = Vorschau
+    const id = ++move, from = s.y, y = to === 2 ? look2(AREAS[s.area]) : to ? 446.9 : 0;
+    if (from !== y) run(to === 1 && !from ? 1100 : 850, p => { if (id === move) shift(from + (y - from) * soft(p)); });
   }
   let grow = 0;
   function status(h) { const id = ++grow, from = s.st; run(280, p => { if (id !== grow) return; s.st = from + (h - from) * soft(p); paint(); }); }
 
-  function choose(t) {
+  function choose(t, stay) {
     if (s.bar) return;
-    s.chosen = t.dataset.id; const id = ++job;
-    tiles.forEach(el => el.setAttribute('aria-pressed', el === t));
+    s.chosen = AREAS[s.area].chosen = t.dataset.id; const id = ++job;
+    [...t.parentElement.children].forEach(el => el.setAttribute('aria-pressed', el === t));
     ios.classList.remove('hint'); ios.classList.toggle('call', s.chosen !== s.shown); status(0);
-    s.ok = s.chosen === s.shown; s.pill = s.ok ? '✓ Auf dem Schild' : 'Noch nicht gesendet'; s.p = 1; paint();
-    setTimeout(() => { if (id === job) look(true); }, calm.matches ? 0 : 320);
+    s.ok = s.chosen === s.shown; s.pill = s.ok ? '✓ Auf dem Schild' : 'Nicht gesendet'; s.p = 1; load(s.chosen).then(paint); paint();
+    if (stay) { ++move; return shift(446.9); }
+    setTimeout(() => { if (id === job) look(2); }, calm.matches ? 0 : 320);
   }
   tiles.forEach(t => t.onclick = () => choose(t));
 
+  // WorkBadge oder Home: Farben, Texte und Kacheln wechseln wie in der App
+  areas.forEach(b => b.onclick = async () => {
+    const area = b.dataset.area;
+    if (s.bar || area === s.area) return;
+    before.getContext('2d').drawImage(screen, 0, 0);
+    s.area = ios.dataset.area = area;
+    areas.forEach(el => el.setAttribute('aria-pressed', el === b)); layers.forEach(el => { el.hidden = el.dataset.area !== area; });
+    s.fade = 1; choose(tile(AREAS[area].chosen), true);
+    await loadArea(area); if (s.area === area) run(240, p => { s.fade = 1 - p; paint(); });
+  });
+
   send.onclick = async () => {
     if (s.bar) return;
-    const id = ++job, what = s.chosen; look(true);
+    const id = ++job, what = s.chosen; look(2);
     ios.classList.remove('hint', 'call'); send.setAttribute('aria-disabled', 'true');
     s.bar = true; s.ok = true; s.pill = 'Wird übertragen …'; s.a = 'Bild wird übertragen …'; status(40);
     const D = calm.matches ? 0 : 1700; setTimeout(fly, D * .36);
@@ -153,13 +176,16 @@
     await run(840, p => { if (p > .22) s.shown = what; ink(p < 1 ? flashAt(p) : 0); });
     plate.setAttribute('aria-label', 'Schild zeigt: ' + tile(what).dataset.name);
     s.bar = false; send.removeAttribute('aria-disabled'); s.pill = s.a = '✓ Auf dem Schild'; s.a += ' angezeigt'; s.b = ''; status(27); paint();
-    await wait(3200); if (id === job) { status(0); look(false); }
+    await wait(3200); if (id === job) { status(0); look(1); }
   };
   ios.classList.add('hint');
   // Bilder erst laden, wenn der Abschnitt näher kommt
   const start = async () => {
-    await Promise.all([load('name'), ...UI.map(n => load('ui-' + n)), document.fonts?.load('700 19px Inter').catch(() => {})]);
-    ink(); paint(); tiles.forEach(t => load(t.dataset.id).then(paint));
+    await Promise.all([load(s.shown), loadArea('home'), ...['karte', 'oben', 'symbole'].map(n => load('ui-' + n)), document.fonts?.load('700 19px Inter').catch(() => {})]);
+    ink(); paint(); loadArea('work'); tiles.forEach(t => load(t.dataset.id).then(paint));
+    if (calm.matches) return look(1);
+    // Erst die Automatik zeigen, dann zu den Kacheln gleiten
+    const seen = new IntersectionObserver(e => { if (e.some(x => x.isIntersecting)) { seen.disconnect(); const id = job; setTimeout(() => { if (id === job) look(1); }, 2200); } }, { threshold: .5 }); seen.observe(ios);
   };
   const io = new IntersectionObserver(e => { if (e[0].isIntersecting) { io.disconnect(); start(); } }, { rootMargin: '900px' }); io.observe(desk);
 })();
