@@ -8,10 +8,10 @@
 <link rel="icon" href="/assets/app-icon.png">
 
 <link rel="stylesheet" href="site.css?v=6">
-<link rel="stylesheet" href="film.css?v=1"><link rel="stylesheet" href="vorschau.css?v=1"><link rel="stylesheet" href="alltag.css?v=2">
+<link rel="stylesheet" href="film.css?v=1"><link rel="stylesheet" href="vorschau.css?v=1"><link rel="stylesheet" href="alltag.css?v=2"><link rel="stylesheet" href="neu.css?v=1">
 <script defer src="media/gsap.min.js"></script>
 <script defer src="media/ScrollTrigger.min.js"></script>
-<script defer src="site.js?v=6"></script>
+<script defer src="site.js?v=7"></script>
 <script defer src="film.js?v=1"></script>
 <script defer src="vorschau.js?v=1"></script>
 <script defer src="alltag.js?v=2"></script>
@@ -29,7 +29,7 @@
 </svg>
 <header><div class="wrap bar">
 <a class="brand" href="#start"><img src="/assets/app-icon.png" width="36" height="36" alt=""><span>WorkBadge<b>.</b></span></a>
-<nav id="menu" aria-label="Hauptmenü"><a href="#start">Übersicht</a><a href="#funktionen">Funktionen</a><a href="#rooms">Rooms</a><a href="#app">App</a><a href="#technik">Technik</a><a data-status-link href="#status">Status</a></nav>
+<nav id="menu" aria-label="Hauptmenü"><a href="#start">Übersicht</a><a href="#funktionen">Funktionen</a><a href="#rooms">Rooms</a><a href="#app">App</a><a href="#premium">Premium</a><a href="#technik">Technik</a><a data-status-link href="#status">Status</a></nav>
 <a class="pill" href="#kontakt">Kontakt <svg class="out"><use href="#arrow"/></svg></a>
 <button id="burger" aria-controls="menu" aria-expanded="false" aria-label="Menü"><span></span><span></span></button>
 </div></header>
@@ -79,14 +79,14 @@
 <div class="light" aria-hidden="true"><div class="wall"><img src="media/tag/wand.webp" alt="" width="2200" height="737" loading="lazy"><img class="warm" src="media/tag/wand-morgen.webp" alt="" width="2200" height="737" loading="lazy"></div><i class="veil"></i><i class="dusk"></i><i class="lamp"></i></div>
 <div class="wrap scene">
 <div class="words">
-<div class="now"><div class="label">Vor dem Losgehen</div><h2>Erst lesen.<br>Dann los.</h2><p>Das Morgenblatt zeigt dir, was heute zählt: Glätte, Termine, Müll und Schulsachen.</p><small>Kommt mit dem nächsten App-Update. Die Losgeh-Zeit gehört zu Premium.</small></div>
+<div class="now"><div class="label">Vor dem Losgehen</div><h2>Erst lesen.<br>Dann los.</h2><p>Das Morgenblatt zeigt dir, was heute zählt: Glätte, Termine, Müll und Schulsachen.</p><small>Kommt mit WorkBadge 1.96.2, in Kürze im App Store. Die Losgeh-Zeit gehört zu Premium.</small></div>
 <div aria-hidden="true"><div class="label">Unterwegs</div><h2>Rechtzeitig<br>zur Bahn.</h2><p>Der Losgeh-Wecker zeigt dir, wann du losmusst und welche Bahn du bekommst.</p><small>Teil von WorkBadge Premium</small></div>
 <div aria-hidden="true"><div class="label">Im Büro</div><h2>Im Meeting.<br>Automatisch.</h2><p>Der Autopilot liest deinen Kalender. Beginnt ein Termin, wechselt dein Schild die Anzeige.</p></div>
 </div>
 <div class="tag" role="img" aria-label="Schild mit Morgenblatt: Montag, minus 3 bis 2 Grad, Los um 07:52, Glätte bis 10 Uhr, 09:00 Team-Meeting, Scheiben kratzen, Turnbeutel, abends raus: Restmüll und Papier"><div class="hang"><img class="cast" src="media/tag/schatten.webp" alt="" width="573" height="402" loading="lazy"><img class="body" src="media/tag/schild.webp" alt="" width="1320" height="806" loading="lazy"><img class="ink now" src="media/tag/morgenblatt.webp" alt="" width="1320" height="806" loading="lazy" data-alt="Schild mit Morgenblatt: Montag, minus 3 bis 2 Grad, Los um 07:52, Glätte bis 10 Uhr, 09:00 Team-Meeting, Scheiben kratzen, Turnbeutel, abends raus: Restmüll und Papier"><img class="ink" src="media/tag/losgeh.webp" alt="" width="1320" height="806" loading="lazy" data-alt="Schild mit Losgeh-Wecker: Los um 8:08, S1 fährt um 8:14"><img class="ink" src="media/tag/autopilot.webp" alt="" width="1320" height="806" loading="lazy" data-alt="Schild mit Arbeitsstatus: Im Meeting, zurück um 10:00"><img class="black" src="media/tag/schwarz.webp" alt="" width="1320" height="806" loading="lazy"></div></div>
 <div class="steps" role="group" aria-label="Moment wählen"><button type="button" aria-pressed="true">Morgenblatt<i></i></button><button type="button" aria-pressed="false">Zur Bahn<i></i></button><button type="button" aria-pressed="false">Im Büro<i></i></button></div>
 </div></div></section>
-<div class="more"><div class="wrap"><p>Schon jetzt dabei: Wetter, Countdown, Musik, Abfallkalender und Familien-Pinnwand.</p><a class="textlink" href="/home/">WorkBadge für zu Hause <svg><use href="#arrow"/></svg></a></div></div>
+<div class="more"><div class="wrap"><p>Auch dabei: Wetter, Stundenplan, Einkaufsliste, Musik und Abfallkalender.</p><a class="textlink" href="/home/">WorkBadge für zu Hause <svg><use href="#arrow"/></svg></a></div></div>
 <section id="rooms">
 <img width="1440" height="960" src="media/rooms-door-1440.webp" alt="Beispiel eines freien Besprechungsraums mit E-Ink-Türschild">
 <div class="wrap"><div class="roomcopy">
@@ -123,13 +123,45 @@
 <img width="1200" height="751" src="media/begegnungen.webp" alt="Zwei Personen mit Namensschildern begrüßen sich auf einer Veranstaltung">
 <div class="wrap"><div class="label">Im Einsatz</div><h2>Schön, dich<br>kennenzulernen.</h2>
 <p>Auf der Messe stellst du dich mit Namen und Rolle vor. Nach dem Gespräch wechselst du zum QR-Code. Zurück im Büro zeigt dein Badge, wann du wieder Zeit hast.</p></div></section>
+<section id="einrichten" class="pad"><div class="wrap">
+<div class="lead"><div><div class="label">Kommt mit 1.96.2</div><h2>Ein paar Fragen.<br>Schon läuft’s.</h2></div><p>Beim ersten Start fragt dich die App, was sie wissen muss. Daraus entsteht ein Tagesplan, und dein Schild wechselt von selbst. Jede Frage kannst du überspringen.</p></div>
+<ol class="screens">
+<li><img src="media/start/ort.webp" width="460" height="1000" loading="lazy" alt="App-Seite „Wo bist du zu Hause?“ mit Ort und passenden Anzeigen"><b>Dein Ort</b><span>Für Wetter, Warnungen und die Müllabfuhr.</span></li>
+<li><img src="media/start/haushalt.webp" width="460" height="1000" loading="lazy" alt="App-Seite „Wer wohnt bei dir?“ mit Namen und Stundenplan"><b>Dein Haushalt</b><span>Für Putzplan und Stundenplan.</span></li>
+<li><img src="media/start/ankommen.webp" width="460" height="1000" loading="lazy" alt="App-Seite „Wann musst du da sein?“ mit Ankunftszeit und Weg"><b>Dein Morgen</b><span>Für die Zeit, zu der du losmusst.</span></li>
+<li><img src="media/start/termine.webp" width="460" height="1000" loading="lazy" alt="App-Seite „Deine Termine helfen mit“ zur Kalenderfreigabe"><b>Deine Termine</b><span>Für einen Status, der sich selbst umstellt.</span></li>
+</ol></div></section>
+<section id="premium" class="pad"><div class="wrap">
+<div class="lead"><div><div class="label">Kostenlos &amp; Premium</div><h2>Das meiste<br>ist kostenlos.</h2></div><p>Die App kostet nichts und braucht kein WorkBadge-Konto. Premium ist ein Monatsabo für alle, die noch mehr anzeigen möchten.</p></div>
+<div class="plans"><div><h3>Kostenlos</h3><ul>
+<li>Name, Status und Nachrichten<span>Dazu Visitenkarte, Firmenlogo und QR-Code</span></li>
+<li>Alltag zu Hause<span>Wetter, Strompreis, Abfallkalender, Haushaltsplan, Einkaufsliste und Gäste-WLAN</span></li>
+<li>Morgenblatt und Stundenplan<span>Was heute zählt und was morgen in die Tasche muss</span></li>
+<li>Automatik<span>Wechselt nach Uhrzeit und nach deinen Terminen</span></li>
+<li>Firmware-Updates<span>Für das Schild und die Home-Station</span></li>
+</ul></div><div><h3>Mit Premium</h3><ul>
+<li>Nächste Abfahrt<span>Bus und Bahn mit Verspätung, dazu die Zeit zum Losgehen</span></li>
+<li>Home-Station<span>Bis zu vier Geräte aus Apple Home, auch ohne iPhone</span></li>
+<li>Familien-Pinnwand<span>Gemeinsame Notizen, per iCloud geteilt</span></li>
+<li>Drei Spiele fürs Team<span>Begegnungen, Icebreaker-Bingo und Gedächtnisrunde</span></li>
+</ul></div></div>
+<p class="small">Premium verlängert sich jeden Monat, bis du bei Apple kündigst. Den Preis siehst du vor dem Kauf in der App. Einzelheiten stehen in den <a href="/nutzungsbedingungen/">Nutzungsbedingungen</a>.</p>
+</div></section>
 <section id="technik" class="pad"><div class="wrap split">
 <div><div class="label">Technik</div><h2>Im Detail.</h2>
 <dl><dt>Display</dt><dd>2,13 Zoll E-Ink</dd><dt>Übertragung</dt><dd>Bluetooth Low Energy</dd><dt>Stromversorgung</dt><dd>Akku, über USB-C aufladbar</dd><dt>Befestigung</dt><dd>Magnethalterung</dd><dt>Steuerung</dt><dd>WorkBadge für iPhone</dd></dl></div>
 <div class="views"><img src="media/back.webp" alt="Rückseite des WorkBadge"><div>
 <button data-view="front" aria-pressed="false">Vorne</button><button data-view="back" aria-pressed="true">Hinten</button><button data-view="assembly" aria-pressed="false">Aufbau</button>
 </div></div></div></section>
-<div id="kaufen"></div><div id="fragen"></div><section id="status" class="pad" data-state="unknown">
+<section id="fragen" class="pad"><div class="wrap split"><div><div class="label">Fragen</div><h2>Gut zu<br>wissen.</h2><p>Hilfe zu Einrichtung, Verbindung und Updates findest du beim <a class="textlink" style="display:inline" href="/support/">Support</a>.</p></div><div class="faq">
+<details open><summary>Brauche ich ein Schild, um die App zu testen?</summary><p>Nein. Du kannst alle Anzeigen in der Vorschau gestalten und als Bild teilen. Für die Anzeige an der Kleidung oder zu Hause brauchst du das WorkBadge-Schild.</p></details>
+<details><summary>Wo bekomme ich ein Schild?</summary><p>Schreib uns an <a href="mailto:workbadge@aol.com?subject=Produktanfrage%20WorkBadge">workbadge@aol.com</a>. Wir sagen dir, was gerade verfügbar ist.</p></details>
+<details><summary>Braucht das Schild ständig mein iPhone?</summary><p>Nein. Das Bild bleibt stehen, auch ohne Strom. Den Zeitplan speichert das Schild und wechselt danach selbst. Neue Inhalte wie das Wetter kommen vom iPhone.</p></details>
+<details><summary>Welches iPhone brauche ich?</summary><p>Ein iPhone mit iOS 17 oder neuer.</p></details>
+<details><summary>Was passiert, wenn ich Premium kündige?</summary><p>Die Premium-Anzeigen sind nach Ablauf des bezahlten Monats gesperrt. Alles Kostenlose läuft weiter, und deine Einstellungen bleiben auf dem iPhone.</p></details>
+<details><summary>Was passiert mit meinen Daten?</summary><p>Anzeigen und Vorlagen liegen auf deinem iPhone. Kalender, Erinnerungen und andere Daten liest die App nur, wenn du es erlaubst. Mehr steht in der <a href="/datenschutz/">Datenschutzerklärung</a>.</p></details>
+</div></div></section>
+<div id="kaufen"></div><section id="status" class="pad" data-state="unknown">
 <div class="wrap split">
 <div><div class="label">Spiele-Status</div>
 <h2>Was läuft<br>gerade?</h2>

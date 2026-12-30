@@ -1,3 +1,11 @@
+# App 1.96.2 (30.12.2026)
+
+- **Startseite:** neue Abschnitte Einrichtung (vier echte App-Bilder), Kostenlos/Premium und Fragen (`neu.css`, `media/start/`). „Countdown“ entfernt, die Anzeige gibt es in der App nicht mehr. Morgenblatt nicht mehr als Ankündigung.
+- **Support:** an die Hilfe der App 1.96.2 angepasst (Einrichtung, Automatik, Siri, Zurücksetzen, Home-Station), mit Inhaltsliste.
+- **Nutzungsbedingungen:** Premium-Umfang wie in der App.
+- **Textseiten** (Support, Nutzungsbedingungen, Datenschutz, Impressum) im Design der Startseite (`text.css`). Datenschutz und Impressum inhaltlich unverändert.
+- Vor der Freigabe von 1.96.2 veröffentlicht. Nach der Freigabe auf der Startseite die zwei Stellen „Kommt mit … 1.96.2“ in „Neu in …“ ändern.
+
 # Bereich „Vom iPhone aufs Schild“ neu, Film mit 60 Bildern pro Sekunde (29.12.2026)
 
 - `#app`: neues 3D-Schreibtischbild (`media/app/tisch-*.webp`) mit bedienbarer App „Bausteine“ auf dem iPhone. Neun Anzeigen (`media/app/*.webp`), Übertragung und E-Ink-Wechsel auf dem Schild. Dateien: `vorschau.css`, `vorschau.js`. Die alte Vorschau ist aus `site.css` und `site.js` entfernt.

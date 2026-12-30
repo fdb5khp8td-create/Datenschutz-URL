@@ -17,7 +17,7 @@ document.addEventListener('click',e=>{if(!burger.contains(e.target))toggle(false
 document.addEventListener('keydown',e=>{if(e.key==='Escape' && menu.classList.contains('open')){toggle(false);burger.focus()}});
 function updateMenu(){
   const current=all('main section').filter(s=>s.getBoundingClientRect().top<=innerHeight*.35).pop();
-  const id=current?.classList.contains('route')?'rooms':({film:'start',entdecken:'start',alltag:'funktionen',einsatz:'app'})[current?.id]||current?.id;
+  const id=current?.classList.contains('route')?'rooms':({film:'start',entdecken:'start',alltag:'funktionen',einsatz:'app',einrichten:'app',fragen:'technik'})[current?.id]||current?.id;
   all('nav a').forEach(a=>a.classList.toggle('active',a.hash==='#'+id));
 }
 addEventListener('scroll',updateMenu,{passive:true});updateMenu();
