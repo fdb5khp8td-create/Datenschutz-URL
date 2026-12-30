@@ -1,6 +1,6 @@
 # Dunkelmodus und zwei Abschnitte entfernt (30.12.2026)
 
-- Startseite: Abschnitte „Ein paar Fragen“ (`#einrichten`) und „Kostenlos & Premium“ (`#premium`) samt Menüpunkt „Premium“ auf Wunsch entfernt. Bitte nicht wieder einbauen. Die Bilder in `media/start/` werden nicht mehr eingebunden.
+- Startseite: Abschnitte „Ein paar Fragen“ (`#einrichten`) und „Kostenlos & Premium“ (`#premium`) samt Menüpunkt „Premium“ auf Wunsch entfernt. Ebenso „Gut zu wissen“ (`#fragen`), damit entfällt `neu.css`. Bitte nicht wieder einbauen. Die Bilder in `media/start/` werden nicht mehr eingebunden.
 - App-Vorschau `#app`: iPhone-Bildschirm und Schild werden jetzt gezeichnet (Canvas, Bauteile `media/app/ui-*.webp`). Browser, die Seiten automatisch dunkel färben, können sie nicht mehr verfälschen.
 - `#alltag`: Färbt der Browser die Schrift um, bekommt sie einen dunklen Verlauf.
 
