@@ -1,3 +1,9 @@
+# Dunkelmodus und zwei Abschnitte entfernt (30.12.2026)
+
+- Startseite: Abschnitte „Ein paar Fragen“ (`#einrichten`) und „Kostenlos & Premium“ (`#premium`) samt Menüpunkt „Premium“ auf Wunsch entfernt. Bitte nicht wieder einbauen. Die Bilder in `media/start/` werden nicht mehr eingebunden.
+- App-Vorschau `#app`: iPhone-Bildschirm und Schild werden jetzt gezeichnet (Canvas, Bauteile `media/app/ui-*.webp`). Browser, die Seiten automatisch dunkel färben, können sie nicht mehr verfälschen.
+- `#alltag`: Färbt der Browser die Schrift um, bekommt sie einen dunklen Verlauf.
+
 # App 1.96.2 (30.12.2026)
 
 - **Startseite:** neue Abschnitte Einrichtung (vier echte App-Bilder), Kostenlos/Premium und Fragen (`neu.css`, `media/start/`). „Countdown“ entfernt, die Anzeige gibt es in der App nicht mehr. Morgenblatt nicht mehr als Ankündigung.

@@ -9,8 +9,18 @@
   const starts = [0, .36, .69, 1];
   let scene = 0, swap;
 
+  // Manche Browser färben helle Seiten dunkel um: Schrift wird hell, die Fotos bleiben hell.
+  // Dann bekommt der Text einen dunklen Verlauf, damit er lesbar bleibt.
+  const probe = root.appendChild(document.createElement('i')); probe.className = 'probe'; probe.setAttribute('aria-hidden', 'true');
+  function checkColor() {
+    const [r, g, b] = (getComputedStyle(probe).color.match(/[\d.]+/g) || [0, 0, 0]).map(Number);
+    root.classList.toggle('recolored', r + g + b > 330);
+  }
+  checkColor(); setTimeout(checkColor, 1500);
+
   function show(next, calm) {
     if (next === scene) return;
+    checkColor();
     scene = next;
     root.dataset.scene = next;
     words.forEach((el, i) => {

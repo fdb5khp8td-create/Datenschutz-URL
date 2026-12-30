@@ -3,9 +3,8 @@
   const desk = document.querySelector('.desk');
   if (!desk) return;
   const $ = s => desk.querySelector(s), calm = matchMedia('(prefers-reduced-motion: reduce)');
-  const ios = $('.ios'), plate = $('.plate'), scroll = $('.iscroll'), tiles = [...desk.querySelectorAll('.tiles button')], send = $('.isend');
+  const ios = $('.ios'), plate = $('.plate'), tiles = [...desk.querySelectorAll('.tiles button')], send = $('.isend');
   const geo = JSON.parse(desk.dataset.geo), tall = matchMedia('(max-width:800px),(max-aspect-ratio:1/1)');
-  const src = id => `media/app/${id}.webp`;
 
   // Rechteck w × h auf vier Bildecken abbilden
   function place(el, w, h, quad) {
@@ -23,7 +22,7 @@
     for (let i = 7; i >= 0; i--) { for (let c = i + 1; c < 8; c++) b[i] -= A[i][c] * b[c]; b[i] /= A[i][i]; }
     el.style.transform = `matrix3d(${[b[0], b[3], 0, b[6], b[1], b[4], 0, b[7], 0, 0, 1, 0, b[2], b[5], 0, 1]})`;
   }
-  const canvas = $('canvas'), ctx = canvas.getContext('2d');
+  const canvas = $('.spark'), ctx = canvas.getContext('2d');
   function layout() {
     const g = geo[tall.matches ? 'm' : 'd'];
     place(ios, 390, 849, g.phone); place(plate, 1000, 488, g.badge);
@@ -51,42 +50,116 @@
     })(s);
   }
 
-  let chosen = 'name', shown = 'name', job = 0;
+  // ---- Bildschirm zeichnen ----
+  // Kein HTML, sondern Bildfläche: So bleibt die App hell wie auf dem echten iPhone, egal was der Browser umfärbt.
+  const K = 2.5, screen = $('.iscreen'), c = screen.getContext('2d'), pc = plate.getContext('2d');
+  const TX = [18, 139.3, 260.7], TY = [333.8, 431.3, 528.7], DOWN = 309; // Kacheln, Scrollweg zur Vorschau
+  const pics = {}, UI = ['grund', 'inhalt', 'karte', 'oben', 'tab', 'knopf'];
+  const load = name => pics[name] ||= new Promise(ok => { const i = new Image(); i.onload = () => { pics[name].img = i; ok(i); }; i.onerror = () => ok(); i.src = `media/app/${name}.webp?v=2`; });
+  const pic = name => pics[name]?.img;
+  const s = { chosen: 'name', shown: 'name', y: 0, p: 1, st: 0, a: '', b: '', bar: false, pill: '✓ Auf dem Schild', ok: true };
+  const tile = id => tiles.find(t => t.dataset.id === id);
+  tiles.forEach((t, i) => { t.style.left = TX[i % 3] + 'px'; t.style.top = TY[i / 3 | 0] + 'px'; });
+
+  const box = (x, y, w, h, r) => { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); };
+  const put = (name, x, y) => { const i = pic(name); if (i) c.drawImage(i, x, y, i.naturalWidth / K, i.naturalHeight / K); };
+  const text = (t, x, y, size, weight, color, align = 'left', room = 300) => { c.font = `${weight} ${size}px Inter, Arial, sans-serif`; if ('letterSpacing' in c) c.letterSpacing = -size * .025 + 'px'; c.textAlign = align; c.textBaseline = 'alphabetic'; c.fillStyle = color; c.fillText(t, x, y, room); };
+
+  let queued = false;
+  const paint = () => { if (!queued) { queued = true; requestAnimationFrame(draw); } };
+  function draw() {
+    queued = false;
+    if (!pic('ui-grund')) return;
+    const t = tile(s.chosen), n = tiles.indexOf(t);
+    c.setTransform(K, 0, 0, K, 0, 0); c.fillStyle = '#050606'; c.fillRect(0, 0, 390, 849);
+    c.save(); box(1.5, 1.5, 387, 846, 48.5); c.clip();
+    put('ui-grund', 0, 0);
+    // Scrollender Inhalt
+    c.save(); c.translate(0, -s.y); put('ui-inhalt', 0, 90);
+    const x = TX[n % 3], y = TY[n / 3 | 0], g = c.createLinearGradient(x, y, x + 111, y + 60);
+    g.addColorStop(0, '#2f9d6e'); g.addColorStop(.5, '#9fe0c5'); g.addColorStop(1, '#f0b95a');
+    c.strokeStyle = g; c.lineWidth = 2.4; box(x, y, 111.3, 87.5, 14); c.stroke();
+    c.fillStyle = '#0F6654'; c.beginPath(); c.arc(x + 105, y + 4, 10, 0, 7); c.fill();
+    c.strokeStyle = '#fff'; c.lineWidth = 1.8; c.lineCap = c.lineJoin = 'round'; c.beginPath(); c.moveTo(x + 101, y + 4.300); c.lineTo(x + 104, y + 7.200); c.lineTo(x + 109.200, y + 1); c.stroke();
+    // Vorschaukarte
+    put('ui-karte', 0, 632.2);
+    text(t.dataset.name, 33, 693.5, 19, 700, '#000'); text(t.dataset.sub, 195, 918, 13.5, 450, '#7c7c82', 'center');
+    c.font = '650 12px Inter, Arial, sans-serif'; if ('letterSpacing' in c) c.letterSpacing = '-.3px';
+    const w = c.measureText(s.pill).width + 20; c.fillStyle = s.ok ? '#d8efe4' : '#fdebd0'; box(357 - w, 660.8, w, 30, 15); c.fill();
+    text(s.pill, 367 - w, 680, 12, 650, s.ok ? '#0F6654' : '#935208');
+    const ink = pic(s.chosen);
+    if (ink) { // Bild baut sich zeilenweise auf
+      if (s.p < 1) { c.globalAlpha = .22; c.drawImage(ink, 62.2, 736.4, 265.7, 129.7); c.globalAlpha = 1; }
+      const h = ink.naturalHeight * s.p; if (h >= 1) c.drawImage(ink, 0, 0, ink.naturalWidth, h, 62.2, 736.4, 265.7, 129.7 * s.p);
+    }
+    c.restore();
+    put('ui-oben', 0, 0);
+    // Leiste mit Knopf und Fortschritt
+    const e = s.st, top = 681 - e;
+    c.save(); c.shadowColor = '#00000022'; c.shadowBlur = 26 * K; c.shadowOffsetY = 8 * K; c.fillStyle = '#fffffff2'; box(16, top, 358, 757 - top, 26); c.fill(); c.restore();
+    if (e > 4) {
+      c.globalAlpha = Math.min(1, e / 27); text(s.a, 31, top + 25, 13, 620, '#0F6654'); text(s.b, 359, top + 25, 13, 620, '#0F6654', 'right');
+      if (s.bar) { c.fillStyle = '#0f665426'; box(30, top + 38, 330, 5, 2.5); c.fill(); c.save(); c.clip(); c.fillStyle = '#0F6654'; c.fillRect(30, top + 38, 330 * s.p, 5); c.restore(); }
+      c.globalAlpha = 1;
+    }
+    if (s.bar) c.globalAlpha = .55; put('ui-knopf', 30, 693); c.globalAlpha = 1;
+    put('ui-tab', 0, 730);
+    const l = c.createLinearGradient(0, 0, 250, 150); l.addColorStop(0, '#ffffff26'); l.addColorStop(1, '#ffffff00'); c.fillStyle = l; c.fillRect(0, 0, 390, 849); // Glas
+    c.restore();
+  }
+
+  // Schild: Tinte und E-Ink-Wechsel
+  function ink(flash = 0) {
+    const i = pic(s.shown); pc.clearRect(0, 0, 1000, 488);
+    if (i) pc.drawImage(i, 0, 0, 1000, 488);
+    if (flash) { pc.globalAlpha = flash; pc.fillStyle = '#262826'; pc.fillRect(0, 0, 1000, 488); pc.globalAlpha = 1; }
+  }
+  const run = (ms, step) => new Promise(ok => { // Zeitgeber für alle Bewegungen
+    if (calm.matches || !ms) { step(1); return ok(); }
+    const from = performance.now();
+    requestAnimationFrame(function go(now) { const p = Math.min(1, Math.max(0, (now - from) / ms)); step(p); p < 1 ? requestAnimationFrame(go) : ok(); });
+  });
   const wait = ms => new Promise(ok => setTimeout(ok, ms));
-  const look = down => { scroll.style.transform = down ? `translate3d(0,${-($('.ipv').offsetTop + $('.ipv').offsetHeight - 524)}px,0)` : 'none'; };
-  const pill = (text, ok) => { $('.ipl').textContent = text; $('.ipl').classList.toggle('ok', ok); };
-  function choose(tile) {
-    if (ios.classList.contains('busy')) return;
-    chosen = tile.dataset.id; job++;
-    tiles.forEach(el => el.setAttribute('aria-pressed', el === tile));
-    ios.classList.remove('hint', 'done'); ios.classList.toggle('call', chosen !== shown);
-    $('.iname').textContent = tile.querySelector('b').textContent; $('.isub').textContent = tile.dataset.sub;
-    $('.iin').style.clipPath = ''; $('.iin').src = $('.igh').src = src(chosen);
-    chosen === shown ? pill('✓ Auf dem Schild', true) : pill('Noch nicht gesendet', false);
-    const id = job; setTimeout(() => { if (id === job) look(true); }, calm.matches ? 0 : 320);
+  const soft = p => p < .5 ? 8 * p ** 4 : 1 - 8 * (1 - p) ** 4;
+  const flashAt = p => { const k = [[0, 0], [.16, .94], [.3, .94], [.44, .06], [.54, .06], [.66, .5], [.74, .5], [1, 0]]; const i = Math.max(1, k.findIndex(a => a[0] >= p)); const [a, b] = [k[i - 1], k[i]]; return a[1] + (b[1] - a[1]) * (p - a[0]) / (b[0] - a[0]); };
+
+  let job = 0, move = 0;
+  const layer = $('.tiles'); layer.style.transition = 'none';
+  function look(down) {
+    const id = ++move, from = s.y, to = down ? DOWN : 0;
+    if (from !== to) run(850, p => { if (id !== move) return; s.y = from + (to - from) * soft(p); layer.style.transform = `translate3d(0,${-s.y}px,0)`; paint(); });
+  }
+  let grow = 0;
+  function status(h) { const id = ++grow, from = s.st; run(280, p => { if (id !== grow) return; s.st = from + (h - from) * soft(p); paint(); }); }
+
+  function choose(t) {
+    if (s.bar) return;
+    s.chosen = t.dataset.id; const id = ++job;
+    tiles.forEach(el => el.setAttribute('aria-pressed', el === t));
+    ios.classList.remove('hint'); ios.classList.toggle('call', s.chosen !== s.shown); status(0);
+    s.ok = s.chosen === s.shown; s.pill = s.ok ? '✓ Auf dem Schild' : 'Noch nicht gesendet'; s.p = 1; paint();
+    setTimeout(() => { if (id === job) look(true); }, calm.matches ? 0 : 320);
   }
   tiles.forEach(t => t.onclick = () => choose(t));
 
   send.onclick = async () => {
-    if (ios.classList.contains('busy')) return;
-    const id = ++job, what = chosen; look(true);
-    ios.classList.remove('hint', 'call', 'done'); ios.classList.add('busy'); send.setAttribute('aria-disabled', 'true');
-    pill('Wird übertragen …', true); $('.is1').textContent = 'Bild wird übertragen …';
-    const s = performance.now(), D = calm.matches ? 300 : 1700; setTimeout(fly, D * .36);
-    await new Promise(ok => (function step(now) { // Bild baut sich zeilenweise auf
-      const p = Math.min(1, Math.max(0, (now - s) / D)); ios.style.setProperty('--p', p); $('.is2').textContent = Math.round(p * 100) + ' %'; $('.iin').style.clipPath = `inset(0 0 ${100 - p * 100}% 0)`;
-      p < 1 ? requestAnimationFrame(step) : ok();
-    })(s));
-    $('.is1').textContent = 'Display wird aktualisiert …'; $('.is2').textContent = 'E-Ink';
-    const next = new Image(); next.alt = ''; next.src = src(what); await next.decode?.().catch(() => {});
-    if (!calm.matches) { plate.classList.remove('refresh'); void plate.offsetWidth; plate.classList.add('refresh'); await wait(200); }
-    plate.querySelectorAll('img').forEach(el => el.remove()); next.className = 'now'; plate.prepend(next); shown = what;
-    await wait(calm.matches ? 0 : 750);
-    ios.classList.remove('busy'); ios.classList.add('done'); send.removeAttribute('aria-disabled');
-    pill('✓ Auf dem Schild', true); $('.is1').textContent = '✓ Auf dem Schild angezeigt'; $('.is2').textContent = '';
-    await wait(3200); if (id === job) { ios.classList.remove('done'); look(false); }
+    if (s.bar) return;
+    const id = ++job, what = s.chosen; look(true);
+    ios.classList.remove('hint', 'call'); send.setAttribute('aria-disabled', 'true');
+    s.bar = true; s.ok = true; s.pill = 'Wird übertragen …'; s.a = 'Bild wird übertragen …'; status(40);
+    const D = calm.matches ? 0 : 1700; setTimeout(fly, D * .36);
+    await run(D, p => { s.p = p; s.b = Math.round(p * 100) + ' %'; paint(); });
+    s.a = 'Display wird aktualisiert …'; s.b = 'E-Ink'; paint(); await load(what);
+    await run(840, p => { if (p > .22) s.shown = what; ink(p < 1 ? flashAt(p) : 0); });
+    plate.setAttribute('aria-label', 'Schild zeigt: ' + tile(what).dataset.name);
+    s.bar = false; send.removeAttribute('aria-disabled'); s.pill = s.a = '✓ Auf dem Schild'; s.a += ' angezeigt'; s.b = ''; status(27); paint();
+    await wait(3200); if (id === job) { status(0); look(false); }
   };
   ios.classList.add('hint');
-  // Übrige Bilder erst laden, wenn der Abschnitt näher kommt
-  const io = new IntersectionObserver(e => { if (e[0].isIntersecting) { io.disconnect(); tiles.forEach(t => { new Image().src = src(t.dataset.id); }); } }, { rootMargin: '600px' }); io.observe(desk);
+  // Bilder erst laden, wenn der Abschnitt näher kommt
+  const start = async () => {
+    await Promise.all([load('name'), ...UI.map(n => load('ui-' + n)), document.fonts?.load('700 19px Inter').catch(() => {})]);
+    ink(); paint(); tiles.forEach(t => load(t.dataset.id).then(paint));
+  };
+  const io = new IntersectionObserver(e => { if (e[0].isIntersecting) { io.disconnect(); start(); } }, { rootMargin: '900px' }); io.observe(desk);
 })();

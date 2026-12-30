@@ -7,6 +7,8 @@
 .wall{inset:-6%!important;will-change:transform}
 .wall img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:100% 40%}
 .veil{background:linear-gradient(90deg,#fffdf6b8 8%,#fffdf600 52%)}
+.probe{position:absolute;visibility:hidden;color:#10241d}
+.recolored .veil{background:linear-gradient(0deg,#0b1c18e6 3%,#0b1c1800 20%),linear-gradient(90deg,#0b1c18f2 25%,#0b1c1800 62%)}
 .dusk{background:linear-gradient(115deg,#0d2530 20%,#1d4450);opacity:.93}
 .lamp{background:radial-gradient(ellipse 44% 58% at 70% 46%,#ffce8a70,#ffce8a1c 58%,transparent 76%);opacity:1}
 .scene{height:100%;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:center;gap:4%}
@@ -58,6 +60,7 @@
 .hang{width:106%;margin-left:-3%}
 .wall img{object-position:62% 40%}
 .veil{background:linear-gradient(#fffdf6cc 22%,#fffdf600 58%)}
+.recolored .veil{background:linear-gradient(0deg,#0b1c18f2 4%,#0b1c1800 20%),linear-gradient(#0b1c18f2 34%,#0b1c1800 60%)}
 .lamp{background:radial-gradient(ellipse 80% 38% at 50% 66%,#ffce8a70,#ffce8a1c 58%,transparent 76%)}
 .steps{right:0;bottom:16px}.steps button{flex:1;width:auto}
 .still .scene{gap:34px}

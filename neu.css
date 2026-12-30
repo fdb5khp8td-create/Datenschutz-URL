@@ -1,21 +1,5 @@
-/* Startseite: Einrichtung, Kostenlos/Premium und Fragen (App 1.96.2) */
-#einrichten{background:#f7f8f6}
-.lead{display:grid;grid-template-columns:1.15fr .85fr;gap:7%;align-items:end}
-.lead p{margin:0 0 .4em}
-.screens{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(18px,2.6vw,44px);list-style:none;margin:clamp(44px,5vw,84px) 0 0;padding:0}
-.screens img{width:100%;height:auto;border-radius:11%/5.1%;box-shadow:0 0 0 clamp(4px,.45vw,7px) #17191b,0 26px 40px #0f292426}
-.screens b{display:block;margin-top:30px;font-size:clamp(18px,1.4vw,23px);font-weight:620;letter-spacing:-.035em}
-.screens span{display:block;margin-top:5px;color:#40554e;font-size:clamp(15px,1.05vw,17px);font-weight:430}
-#premium{background:#102e27;color:#fff}
-#premium .label{color:#8cdcbc}#premium p{color:#dae3df}
-.plans{display:grid;grid-template-columns:1fr 1fr;gap:7%;margin-top:clamp(44px,5vw,80px)}
-.plans h3,.faq summary{letter-spacing:-.04em}
-.plans h3{margin:0 0 20px;font-size:clamp(24px,2vw,34px);font-weight:620}
-.plans div+div h3{color:#f0cf7a}
-.plans ul{list-style:none;margin:0;padding:0;border-bottom:1px solid #ffffff38}
-.plans li{border-top:1px solid #ffffff38;padding:16px 0;font-size:clamp(16px,1.25vw,20px);font-weight:560}
-.plans li span{display:block;margin-top:3px;color:#c2d2cb;font-size:.86em;font-weight:430}
-#premium .small{font-size:14px;max-width:80ch;margin-top:32px;color:#b9cdc5}
+/* Startseite: Fragen */
+.faq summary{letter-spacing:-.04em}
 #fragen .split{align-items:start}
 .faq{border-bottom:1px solid var(--rule)}
 .faq details{border-top:1px solid var(--rule)}
@@ -24,9 +8,4 @@
 .faq summary:after{content:'+';color:var(--green)}.faq [open] summary:after{content:'−'}
 .faq summary:hover{color:var(--green)}
 .faq p{font-size:17px;margin:0 0 22px;max-width:56ch}
-.faq p a,.small a{text-decoration:underline;text-underline-offset:3px}
-@media(max-width:800px){
-.lead,.plans{grid-template-columns:1fr;gap:24px}.lead p{margin-top:0}.plans{gap:48px}
-.screens{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-5.5vw;padding:8px 5.5vw 20px;gap:22px}
-.screens li{flex:0 0 min(66vw,270px);scroll-snap-align:center}
-}
+.faq p a{text-decoration:underline;text-underline-offset:3px}
