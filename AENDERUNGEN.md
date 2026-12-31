@@ -1,3 +1,9 @@
+# Status nur noch auf eigener Seite (31.12.2026)
+
+- `/status/`: Funktionen und Spiele mit Schild, Kacheln und Animationen (`assets/status-board.css`, `assets/status.js`).
+- Startseite: Bereich `#status` samt Statusskript auf Wunsch entfernt, Menüpunkt „Status“ öffnet `/status/`. Alte Links auf `#status` werden dorthin weitergeleitet.
+
+
 # App-Vorschau wie in der App 1.96.2 (30.12.2026)
 
 - `#app`: Das iPhone zeigt jetzt die echte Bausteine-Seite mit Automatik-Karte, allen Kacheln (Home 14, WorkBadge 8) und den Farben der App. Neuer Umschalter „WorkBadge / Home“ (`.areas`). Schildbilder stammen aus der echten App.

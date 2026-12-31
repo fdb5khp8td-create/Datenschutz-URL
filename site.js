@@ -1,3 +1,4 @@
+if(location.hash==='#status')location.replace('/status/'); // Der Statusbereich hat eine eigene Seite.
 const $ = s => document.querySelector(s), all = s => [...document.querySelectorAll(s)];
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const motion = () => window.gsap && !reduced.matches;

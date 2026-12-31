@@ -11,16 +11,13 @@
 <link rel="stylesheet" href="film.css?v=2"><link rel="stylesheet" href="vorschau.css?v=4"><link rel="stylesheet" href="alltag.css?v=3">
 <script defer src="media/gsap.min.js"></script>
 <script defer src="media/ScrollTrigger.min.js"></script>
-<script defer src="site.js?v=9"></script>
+<script defer src="site.js?v=10"></script>
 <script defer src="film.js?v=2"></script>
 <script defer src="vorschau.js?v=3"></script>
 <script defer src="alltag.js?v=3"></script>
 <link rel="canonical" href="https://workbadge.de/"><link rel="apple-touch-icon" href="/assets/app-icon.png"><meta name="apple-itunes-app" content="app-id=6820999724">
 <meta property="og:type" content="website"><meta property="og:locale" content="de_DE"><meta property="og:site_name" content="WorkBadge"><meta property="og:title" content="WorkBadge – das Namensschild, das sich selbst führt"><meta property="og:description" content="Autopilot aus dem Kalender, Begegnungen ohne Internet, E-Ink ohne Strom für die Anzeige. App kostenlos ausprobieren – auch ohne Schild."><meta property="og:url" content="https://workbadge.de/"><meta property="og:image" content="https://workbadge.de/assets/social-preview.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="WorkBadge – das digitale E-Ink-Schild für deinen Alltag"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="WorkBadge – das Namensschild, das sich selbst führt"><meta name="twitter:image" content="https://workbadge.de/assets/social-preview.jpg">
 <script defer data-domain="workbadge.de" src="https://plausible.io/js/script.outbound-links.js"></script><script>window.plausible=window.plausible||function(){(window.plausible.q=window.plausible.q||[]).push(arguments)}</script>
-<link rel="stylesheet" href="/assets/status-board.css?v=1">
-<script defer src="/assets/status-config.js"></script>
-<script defer src="/assets/status.js?v=wb-status-4"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"WorkBadge in einer Minute","description":"App, E-Ink-Schild und WorkBadge Rooms im Einsatz.","thumbnailUrl":"https://workbadge.de/assets/video/workbadge-film-2027-poster.jpg","contentUrl":"https://workbadge.de/assets/video/workbadge-film-2027.mp4","uploadDate":"2026-12-29","duration":"PT59S"}</script>
 </head>
 <body>
@@ -30,7 +27,7 @@
 </svg>
 <header><div class="wrap bar">
 <a class="brand" href="#start"><img src="/assets/app-icon.png" width="36" height="36" alt=""><span>WorkBadge<b>.</b></span></a>
-<nav id="menu" aria-label="Hauptmenü"><a href="#start">Übersicht</a><a href="#funktionen">Funktionen</a><a href="#rooms">Rooms</a><a href="#app">App</a><a href="#technik">Technik</a><a data-status-link href="#status">Status</a></nav>
+<nav id="menu" aria-label="Hauptmenü"><a href="#start">Übersicht</a><a href="#funktionen">Funktionen</a><a href="#rooms">Rooms</a><a href="#app">App</a><a href="#technik">Technik</a><a href="/status/">Status</a></nav>
 <a class="pill" href="#kontakt">Kontakt <svg class="out"><use href="#arrow"/></svg></a>
 <button id="burger" aria-controls="menu" aria-expanded="false" aria-label="Menü"><span></span><span></span></button>
 </div></header>
@@ -122,28 +119,7 @@
 <div class="views"><img src="media/back.webp" alt="Rückseite des WorkBadge"><div>
 <button data-view="front" aria-pressed="false">Vorne</button><button data-view="back" aria-pressed="true">Hinten</button><button data-view="assembly" aria-pressed="false">Aufbau</button>
 </div></div></div></section>
-<div id="kaufen"></div><section id="status" class="pad" data-state="unknown">
-<div class="wrap split">
-<div><div class="label">Status</div>
-<h2>Was läuft<br>gerade?</h2>
-<p class="summary" role="status" data-summary>Verfügbarkeit wird geprüft …</p>
-<p class="info">Hier siehst du, welche Funktionen und Spiele gerade verfügbar, pausiert oder gesperrt sind. Die Anzeige aktualisiert sich jede Minute.</p>
-<button type="button" class="textlink" data-refresh>Jetzt aktualisieren</button>
-<a class="textlink" href="/status/">Zur Statusseite ↗</a>
-</div>
-<div>
-<p data-wb-demo hidden>Vorschau mit Beispieldaten</p>
-<p data-wb-offline hidden>Keine Verbindung zum Statusdienst. Bitte versuche es später erneut.</p>
-<noscript>Für aktuelle Meldungen bitte JavaScript aktivieren.</noscript>
-<div class="wb-sign" data-wb-sign aria-hidden="true"><div class="wb-paper"><div class="wb-line"><span>WorkBadge</span><span data-sign-time></span></div><b data-sign-head>Status</b><span data-sign-sub>Wird geprüft …</span><div class="wb-meter"><i></i></div><span class="wb-count" data-sign-count></span></div></div>
-</div></div>
-<div class="wrap wb-board">
-<div data-wb-games hidden></div>
-<p class="wb-hint">Pausen und Sperren von Funktionen gelten ab WorkBadge 1.97.0.</p>
-<p data-wb-stamp></p>
-<div class="updates"><h3>Aktuelle Meldungen</h3><div data-wb-notice-list aria-live="polite"></div></div>
-</div></section>
-<section id="kontakt" class="pad"><div class="wrap"><div class="label">Kontakt</div>
+<div id="kaufen"></div><section id="kontakt" class="pad"><div class="wrap"><div class="label">Kontakt</div>
 <h2>Dein eigenes WorkBadge?</h2><p>Schreib uns, wie du WorkBadge einsetzen möchtest.<br>Wir beantworten deine Fragen zu Ausstattung und Verfügbarkeit.</p>
 <a class="pill" href="mailto:workbadge@aol.com?subject=Produktanfrage%20WorkBadge">workbadge@aol.com <svg class="out"><use href="#arrow"/></svg></a>
 </div></section>
