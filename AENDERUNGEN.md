@@ -2,6 +2,7 @@
 
 - `/status/`: Funktionen und Spiele mit Schild, Kacheln und Animationen (`assets/status-board.css`, `assets/status.js`).
 - Startseite: Bereich `#status` samt Statusskript auf Wunsch entfernt, Menüpunkt „Status“ öffnet `/status/`. Alte Links auf `#status` werden dorthin weitergeleitet.
+- Startseite oben: neuer Knopf „Zum App Store“ neben „Jetzt entdecken“ (`.pill.quiet`), am Handy zweizeilig.
 
 
 # App-Vorschau wie in der App 1.96.2 (30.12.2026)
