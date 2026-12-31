@@ -12,26 +12,31 @@
   <script defer data-domain="workbadge.de" src="https://plausible.io/js/script.outbound-links.js"></script>
   <script>window.plausible=window.plausible||function(){(window.plausible.q=window.plausible.q||[]).push(arguments)}</script>
   <title>Status | WorkBadge</title>
-  <meta name="description" content="Aktueller Status der WorkBadge-Spiele und Neuigkeiten.">
+  <meta name="description" content="Aktueller Status der WorkBadge-Funktionen und -Spiele.">
   <link rel="canonical" href="https://workbadge.de/status/">
+<link rel="stylesheet" href="/assets/status-board.css?v=1">
 <script defer src="/assets/status-config.js"></script>
-<script defer src="/assets/status.js?v=wb-status-3"></script>
+<script defer src="/assets/status.js?v=wb-status-4"></script>
 </head><body><header><div class="wrap bar"><a class="brand" href="/"><img src="/assets/app-icon.png" width="36" height="36" alt=""><span>WorkBadge<b>.</b></span></a><a href="/" class="pill">Zur Startseite</a></div></header>
 <main><section id="status" class="pad" data-state="unknown">
 <div class="wrap split">
-<div><div class="label">Spiele-Status</div>
+<div><div class="label">Status</div>
 <h1 style="font-size:clamp(46px,6vw,104px)">Was läuft<br>gerade?</h1>
 <p class="summary" role="status" data-summary>Verfügbarkeit wird geprüft …</p>
-<p class="info">Hier siehst du, welche Spiele das WorkBadge-Team freigegeben oder vorübergehend gesperrt hat. Die Anzeige aktualisiert sich jede Minute, solange die Seite sichtbar ist.</p>
+<p class="info">Hier siehst du, welche Funktionen und Spiele gerade verfügbar, pausiert oder gesperrt sind. Die Anzeige aktualisiert sich jede Minute.</p>
 <button type="button" class="textlink" data-refresh>Jetzt aktualisieren</button>
 </div>
 <div>
 <p data-wb-demo hidden>Vorschau mit Beispieldaten</p>
 <p data-wb-offline hidden>Keine Verbindung zum Statusdienst. Bitte versuche es später erneut.</p>
 <noscript>Für aktuelle Meldungen bitte JavaScript aktivieren.</noscript>
-<ul class="wb-games" data-wb-games hidden></ul>
+<div class="wb-sign" data-wb-sign aria-hidden="true"><div class="wb-paper"><div class="wb-line"><span>WorkBadge</span><span data-sign-time></span></div><b data-sign-head>Status</b><span data-sign-sub>Wird geprüft …</span><div class="wb-meter"><i></i></div><span class="wb-count" data-sign-count></span></div></div>
+</div></div>
+<div class="wrap wb-board">
+<div data-wb-games hidden></div>
+<p class="wb-hint">Pausen und Sperren von Funktionen gelten ab WorkBadge 1.97.0.</p>
 <p data-wb-stamp></p>
 <div class="updates"><h3>Aktuelle Meldungen</h3><div data-wb-notice-list aria-live="polite"></div></div>
-</div></div></section></main>
+</div></section></main>
 <footer class="wrap"><a class="brand" href="/"><img src="/assets/app-icon.png" width="36" height="36" alt=""><span>WorkBadge<b>.</b></span></a><a href="/home/">WorkBadge Home</a><a href="/status/">Status</a><a href="https://workbadge.de/support/">Support</a><a href="https://workbadge.de/impressum/">Impressum</a><a href="https://workbadge.de/datenschutz/">Datenschutz</a><a href="/nutzungsbedingungen/">Nutzungsbedingungen</a></footer>
 </body></html>

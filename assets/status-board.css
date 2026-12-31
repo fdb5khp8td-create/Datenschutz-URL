@@ -1,0 +1,89 @@
+/* Statustafel: Schild mit Gesamtstand, darunter Kacheln für Funktionen und Spiele (status.js). */
+#status .split{align-items:center}
+.wb-board{margin-top:clamp(48px,6vw,96px)}
+[data-wb-games][hidden]{display:none}
+.wb-group+.wb-group{margin-top:44px}
+.wb-group h3{margin:0 0 18px;font-size:clamp(22px,1.9vw,30px);font-weight:640;letter-spacing:-.045em}
+.wb-tiles{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px}
+.wb-tile{display:grid;grid-template-columns:56px 1fr;align-items:center;align-content:start;column-gap:16px;padding:18px;border-radius:22px;background:#fff;border:1px solid #142a2314;transition:background .6s,border-color .6s,transform .35s cubic-bezier(.2,.8,.2,1)}
+.wb-tile:hover{transform:translateY(-2px)}
+.wb-icon{position:relative;display:grid;place-items:center;width:56px;height:56px;border-radius:17px;background:#e6f2ea;color:var(--green);transition:background .6s,color .6s}
+.wb-icon svg{width:30px;height:30px;stroke-width:1.6;overflow:visible}
+.wb-text strong{display:block;font-size:17px;font-weight:620;letter-spacing:-.03em;line-height:1.3}
+.wb-state{display:inline-flex;align-items:center;gap:8px;margin-top:3px;font-size:14px;font-weight:560;color:#0d654b}
+.wb-state::before{content:"";width:8px;height:8px;border-radius:50%;background:#118064}
+.wb-note{grid-column:1/-1;margin:14px 0 0!important;padding-top:12px;border-top:1px solid #142a2314;font-size:14px;line-height:1.5;max-width:none}
+.wb-note[hidden]{display:none}
+.wb-hint{font-size:13px;margin:18px 0 0;max-width:none}
+#status [data-wb-stamp]{margin-top:4px}
+
+.wb-tile.is-paused{background:#fffaf0;border-color:#e8cf9f}
+.wb-tile.is-paused .wb-icon{background:#fbeccd;color:#8a5200}.wb-tile.is-paused .wb-state{color:#8a5200}.wb-tile.is-paused .wb-state::before{background:#b9600d}
+.wb-tile.is-locked{background:#fdf5f2;border-color:#e9c4ba}
+.wb-tile.is-locked .wb-icon{background:#f7dfd8;color:#983420}.wb-tile.is-locked .wb-state{color:#983420}.wb-tile.is-locked .wb-state::before{background:#ad3d25}
+.wb-tile:not(.is-ok) .wb-icon>svg{opacity:.55}
+.wb-mark{position:absolute;right:-7px;bottom:-7px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#ad3d25;color:#fff;border:2px solid #fdf5f2}
+.is-paused .wb-mark{background:#b9600d;border-color:#fffaf0}
+.wb-mark svg{width:14px;height:14px;stroke-width:2.6}
+
+/* Schild: silberner Rahmen, Papier, kein Schatten */
+.wb-sign{width:min(100%,560px);margin-left:auto;aspect-ratio:1.72;padding:4.2%;border-radius:clamp(18px,2.4vw,30px);background:linear-gradient(150deg,#cfd3d2,#a9afae 45%,#c3c8c7);border:1px solid #ffffff80;container-type:inline-size}
+.wb-paper{height:100%;border-radius:1.8cqw;border:1px solid #7f8584;background:#eeede6;color:#141614;padding:4.4cqw 5cqw;display:flex;flex-direction:column;overflow:hidden;letter-spacing:-.03em}
+.wb-line{display:flex;justify-content:space-between;font-size:3.9cqw;font-weight:650;padding-bottom:2.2cqw;border-bottom:2px solid}
+.wb-paper b{margin-top:auto;font-size:12.4cqw;line-height:1.02;font-weight:720;letter-spacing:-.06em;overflow-wrap:break-word}
+.wb-paper>span{font-size:4.5cqw;font-weight:560;margin-top:1.6cqw}
+.wb-meter{margin-top:auto;height:2.7cqw;border:2px solid;border-radius:99px;padding:.5cqw}
+.wb-meter i{display:block;height:100%;border-radius:99px;background:currentColor;width:calc(var(--share,0)*100%)}
+.wb-paper .wb-count{font-size:3.7cqw;margin-top:1.8cqw}
+
+@media(prefers-reduced-motion:no-preference){
+.summary::before{animation:wb-breathe 3.6s ease-in-out infinite}
+[data-state=unknown] .summary::before{animation:none}
+.wb-tile{opacity:0;translate:0 16px}
+.is-in .wb-tile{opacity:1;translate:0 0;transition:opacity .6s calc(var(--i)*70ms),translate .7s calc(var(--i)*70ms) cubic-bezier(.2,.8,.2,1),background .6s,border-color .6s,transform .35s cubic-bezier(.2,.8,.2,1)}
+.wb-meter i{transition:width .9s .5s cubic-bezier(.3,.7,.2,1)}
+.wb-sign.refresh .wb-paper{animation:wb-ink .95s steps(1,end)}
+.wb-tile.is-changed{animation:wb-change .9s ease-out}
+.wb-mark{animation:wb-pop .5s .35s cubic-bezier(.2,1.2,.4,1) backwards}
+.wb-lock .bow{animation:wb-close .55s .75s cubic-bezier(.3,.9,.3,1) backwards}
+.wb-pause path{animation:wb-breathe 2.8s ease-in-out infinite}
+.wb-icon svg *{transform-box:fill-box;transform-origin:center}
+.play .wb-icon{animation:wb-lift 1.8s ease-in-out}
+.play [class=a]{animation-duration:1.8s;animation-timing-function:ease-in-out}
+.play [class=b],.play [class=c]{animation-duration:1.8s;animation-timing-function:ease-in-out}
+}
+@keyframes wb-breathe{50%{opacity:.45}}
+@keyframes wb-ink{0%{filter:invert(1)}16%{filter:none}32%{filter:invert(1)}50%{filter:none}62%{filter:contrast(.35)}80%{filter:contrast(.7)}100%{filter:none}}
+@keyframes wb-change{0%{scale:1}30%{scale:1.025}100%{scale:1}}
+@keyframes wb-pop{from{scale:0;opacity:0}}
+@keyframes wb-close{from{transform:translateY(-3px) rotate(-18deg)}}
+@keyframes wb-lift{40%{background-color:#d3eadb}}
+@keyframes wb-tram{0%{transform:none}35%{transform:translateX(7px);opacity:0}36%{transform:translateX(-7px);opacity:0}75%,100%{transform:none;opacity:1}}
+@keyframes wb-spin{to{transform:rotate(90deg)}}
+@keyframes wb-drift{50%{transform:translateX(2.5px)}}
+@keyframes wb-blink{20%,60%{opacity:.15}40%,80%{opacity:1}}
+@keyframes wb-draw{0%{stroke-dasharray:1;stroke-dashoffset:1}60%,100%{stroke-dasharray:1;stroke-dashoffset:0}}
+@keyframes wb-light{35%,75%{fill:#f5bd4f;stroke:#b9770d}}
+@keyframes wb-load{0%{transform:none}35%{transform:translateY(5px);opacity:0}36%{transform:translateY(-6px);opacity:0}75%,100%{transform:none;opacity:1}}
+@keyframes wb-meetl{50%{transform:translateX(1.8px)}}
+@keyframes wb-meetr{50%{transform:translateX(-1.8px)}}
+@keyframes wb-dot{0%{transform:scale(0)}45%,100%{transform:scale(1);fill:currentColor}}
+@keyframes wb-sway{25%{transform:rotate(-7deg)}65%{transform:rotate(7deg)}}
+@keyframes wb-flip{50%{transform:scaleX(0)}}
+@keyframes wb-openl{50%{transform:translateX(-2.5px)}}
+@keyframes wb-openr{50%{transform:translateX(2.5px)}}
+@media(prefers-reduced-motion:no-preference){
+.play.t-transit .a{animation-name:wb-tram}
+.play.t-weather .a{animation-name:wb-spin}.play.t-weather .b{animation-name:wb-drift}
+.play.t-warnings .a{animation-name:wb-blink}
+.play.t-power .a{animation-name:wb-draw}
+.play.t-home .a{animation-name:wb-light}
+.play.t-firmware .a{animation-name:wb-load}
+.play.t-encounters .a{animation-name:wb-meetl}.play.t-encounters .b{animation-name:wb-meetr}
+.play.t-bingo .a,.play.t-bingo .b,.play.t-bingo .c{animation-name:wb-dot}.play.t-bingo .b{animation-delay:.2s}.play.t-bingo .c{animation-delay:.4s}
+.play.t-buddy .a,.play.t-buddy .b{animation-name:wb-sway}.play.t-buddy .b{transform-origin:bottom}
+.play.t-memory .a{animation-name:wb-flip}
+.play.t-halves .a{animation-name:wb-openl}.play.t-halves .b{animation-name:wb-openr}
+}
+@media(max-width:800px){.wb-sign{margin:0}.wb-tiles{gap:10px}.wb-tile{padding:14px;border-radius:19px}}
+[data-wb-games][hidden]+.wb-hint{display:none}
